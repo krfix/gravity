@@ -39,3 +39,4 @@ fixed. Newest first.
   `npm test`, started by hand. Owner set Pages › Source to GitHub Actions; first run passed
   checks and published https://krfix.github.io/gravity/ (GitHub reports the deployment as
   successful; the site itself can't be opened from the cloud session, whose network blocks it).
+- Owner: "merge". There was no `main`: created it at the branch's last commit (same history).

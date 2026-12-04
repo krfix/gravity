@@ -91,8 +91,9 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
   the chapter's order; section 5 (Orbits) built first to settle look and tone. Waiting for the
   owner's OK on it before the other eight (TODO.md).
 - Published on GitHub Pages at the owner's request (GRAV #1): https://krfix.github.io/gravity/,
-  from the default branch `claude/sharp-rubin-5123ue` (there is no `main` yet). Republish
-  only when the owner asks; run `npm run screens` first.
+  Republish only when the owner asks; run `npm run screens` first. `main` created by the first
+  merge (GRAV #1); GitHub's default branch is still `claude/sharp-rubin-5123ue`, and Pages may
+  allow publishing only from that one until the owner changes it in Settings.
 - Modern additions (dark matter, gravitational waves, …) go apart from Feynman's own story and
   are never put in his mouth (`docs/chapter-7.md` › Since 1963).
 
