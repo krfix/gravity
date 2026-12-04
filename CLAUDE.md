@@ -40,8 +40,8 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 1. Work on a branch (the session's own branch), never straight on `main`. Tell the owner the
    branch name when starting work and again at the end.
 2. Push (a push to a branch never builds or publishes). Builds and publishing start by hand,
-   only when the owner asks (workflow still to be added: `web.yml`
-   on Linux like Ara's, and/or `build-ipa.yml` on a Mac like Logbook's and Ara's).
+   only when the owner asks: `web.yml` (Actions › Website) runs `npm test` and publishes
+   `site/` to GitHub Pages, https://krfix.github.io/gravity/ (owner's say-so, GRAV #1).
 3. The owner tries it on the iPhone (web page in Safari, or the IPA with Feather).
 4. "Merge": the branch into `main` (fast-forward when possible; no pull request unless asked).
    "Go back": undo the change on the branch, or revert it on `main` if merged.
@@ -90,7 +90,9 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 - Platform chosen (GRAV #1): a website first, plain HTML/CSS/JS in `site/`. Nine sections in
   the chapter's order; section 5 (Orbits) built first to settle look and tone. Waiting for the
   owner's OK on it before the other eight (TODO.md).
-- Not published anywhere. Hosting (GitHub Pages or Netlify) only when the owner says so.
+- Published on GitHub Pages at the owner's request (GRAV #1): https://krfix.github.io/gravity/,
+  from the default branch `claude/sharp-rubin-5123ue` (there is no `main` yet). Republish
+  only when the owner asks; run `npm run screens` first.
 - Modern additions (dark matter, gravitational waves, …) go apart from Feynman's own story and
   are never put in his mouth (`docs/chapter-7.md` › Since 1963).
 

@@ -15,5 +15,7 @@ Section 5, "Falling around the Earth" (orbits), is built as the pattern for the 
 
 ## Try it
 
+Online: https://krfix.github.io/gravity/ (published by hand, Actions › Website).
+
 Open `site/index.html` in a browser, or run `npm run serve` and go to http://localhost:8123.
 Checks: `npm test`.

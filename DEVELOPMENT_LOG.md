@@ -33,3 +33,7 @@ fixed. Newest first.
 - Found and fixed on the way: ball leaving the picture (camera now predicts the orbit), formulas
   too wide for a phone (split), small labels on figures, uneven buttons, a finger on a picture
   no longer blocks scrolling, the live text no longer chatters to screen readers.
+- Private preview on claude.ai for the owner. Then the owner asked to publish on GitHub: wording
+  checked against the PDF (no shared run of 6+ words but the one credited quote; one ordinary
+  phrase reworded anyway); `.github/workflows/web.yml` publishes `site/` to GitHub Pages after
+  `npm test`, started by hand.

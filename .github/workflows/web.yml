@@ -1,0 +1,49 @@
+name: Website
+
+# Publishes the website (site/) to GitHub Pages: https://krfix.github.io/gravity/
+# Started by hand only, on the owner's say-so (Actions › Website › Run workflow, or
+#   gh workflow run web.yml --repo krfix/gravity --ref <branch>).
+# Every run first runs the checks (npm test: every number on the pages recalculated from the
+# constants, the physics, links and credits) and publishes only if they all pass.
+# One-time set-up by the owner: Settings › Pages › Build and deployment › Source: GitHub Actions.
+# The phone and desktop screenshots (npm run screens) are run in the chat before publishing.
+run-name: ${{ format('Website ({0})', github.ref_name) }}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Checks (numbers, physics, site)
+        run: npm test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
