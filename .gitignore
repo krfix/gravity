@@ -1,0 +1,18 @@
+# The source book: copyrighted, never committed (this repo is public)
+source/
+*.pdf
+
+# iOS (XcodeGen makes the project)
+*.xcodeproj
+build/
+Payload/
+*.ipa
+DerivedData/
+
+# Web builds and screenshots
+dist/
+dist-screens/
+node_modules/
+
+.DS_Store
+__pycache__/

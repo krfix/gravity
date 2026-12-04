@@ -1,0 +1,75 @@
+# Gravity: notes for Claude
+
+Read this first. README.md covers what the project is; TODO.md what is genuinely unfinished;
+DEVELOPMENT_LOG.md what was built, tested and found in each work session; CHANGELOG.md what
+each released version changed (from the first release on). `docs/chapter-7.md` is the careful
+reading of the source chapter (once written). This file covers who the owner is, how we work,
+where things are, and the rules to keep. Keep it about this length; finished work moves to
+DEVELOPMENT_LOG.md (and CHANGELOG.md at each release).
+
+## First thing in every chat
+Name the chat before answering: `GRAV #<n> · dd/mm/yy · <2–3 words>`, e.g.
+`GRAV #2 · 05/12/26 · Orbits mockup`. The date is the owner's day (Asia/Tbilisi). <n> is one
+more than the highest "GRAV #" among the owner's chats (`list_sessions`); if that can't be
+read, one more than the last number here: GRAV #1 (04/12/26). The words come from the first
+request. Rename with `set_session_title` (load both tools with ToolSearch if needed); at the
+end, rename again if the work went elsewhere. Without those tools, suggest the name instead.
+The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don't count those.
+
+## Owner and rules
+- The owner has no coding experience, an iPhone only and no Mac (Windows). Claude writes all
+  the code. Explain in plain words; no jargon without saying what it means.
+- Goal (owner, GRAV #1, 04/12/26): make something out of **The Feynman Lectures on Physics,
+  Volume I, Chapter 7 – The Theory of Gravitation**: a web page or an iOS app (not decided yet).
+  Read the chapter very carefully first; every idea we show must be true to it.
+- Physics must be right: numbers, formulas, history and the order of ideas follow the chapter
+  (and standard physics where the chapter is silent). Check every number we show with a small
+  calculation, not from memory. Never put words in Feynman's mouth.
+- The book is copyrighted (California Institute of Technology; free to read at
+  feynmanlectures.caltech.edu, not free to copy). This repo is **public**, so:
+  - the PDF never goes into git: keep it in `source/` (ignored by `.gitignore`) or outside the repo;
+  - explain in our own words, with our own drawings and simulations; short quotes only, marked
+    and credited ("Feynman, Lectures Vol. I, ch. 7"), and only where the exact words matter;
+  - no figures copied from the book; redraw ideas from scratch.
+  Credit the source on screen. Before publishing anywhere, check the wording again.
+- New screens or big design changes: show a mockup first (a claude.ai Design artifact works well).
+- "What do you think?" means give an opinion and options. Don't build until asked.
+- Never publish anywhere (website, App Store, TestFlight) without the owner's say-so.
+
+## Workflow
+1. Work on a branch (the session's own branch), never straight on `main`. Tell the owner the
+   branch name when starting work and again at the end.
+2. Push (a push to a branch never builds or publishes). Builds and publishing start by hand,
+   only when the owner asks (workflows to be added once the platform is chosen: `web.yml`
+   on Linux like Ara's, and/or `build-ipa.yml` on a Mac like Logbook's and Ara's).
+3. The owner tries it on the iPhone (web page in Safari, or the IPA with Feather).
+4. "Merge": the branch into `main` (fast-forward when possible; no pull request unless asked).
+   "Go back": undo the change on the branch, or revert it on `main` if merged.
+5. "Release" (later): raise the version and add a `## [x.y.z] - yyyy-MM-dd` section to
+   CHANGELOG.md listing everything since the last release.
+- Commits: a short `Area: what changed` subject, an optional body, and end with the
+  Co-Authored-By line (plus a Claude-Session line when the session gives one).
+- At the end of a session: a short entry at the top of DEVELOPMENT_LOG.md, TODO.md updated.
+
+## Checking a change
+- Cloud sessions are Linux: no Swift, no Mac. Web pages are built, tested and screenshotted here
+  (Chromium and Playwright are installed); Swift is reviewed carefully and compiled by the Mac run.
+- Physics checks: any number on screen comes from a small script or test, not typed by hand.
+
+## Code map
+| What | Where |
+| --- | --- |
+| The careful reading of Chapter 7: sections, ideas, numbers, figures, what could become a screen | `docs/chapter-7.md` (to be written once the PDF is here) |
+| The source PDF (never committed) | `source/` |
+| Ideas and the plan | TODO.md |
+
+## Open
+- Waiting for the PDF (owner, GRAV #1). Then: read Chapter 7 carefully, write `docs/chapter-7.md`,
+  propose what to make (web page vs iOS app, with options), mockup first.
+
+## Repos and branches
+- `krfix/gravity` (public): this project; `main` is what's tested and accepted.
+- `krfix/Logbook-app-store` (private) and `krfix/Georgian-language-app` (Ara, public, website
+  `aralearn/aralearn.github.io`): the owner's other apps, the model for this set-up. Read them
+  for patterns (XcodeGen `project.yml`, `build-ipa.yml`, Ara's `web/` and `web.yml`); don't
+  change them from a Gravity chat.
