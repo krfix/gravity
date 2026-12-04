@@ -16,3 +16,6 @@ node_modules/
 
 .DS_Store
 __pycache__/
+
+# Screenshots and reports from tests/screens.mjs
+test-output/

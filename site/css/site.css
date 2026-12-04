@@ -1,0 +1,577 @@
+/*
+ * Gravity: the one stylesheet for the whole site.
+ *
+ * Two looks from the same rules: warm paper (light) and a slate chalkboard (dark). The theme
+ * follows the device unless the reader picks one (html[data-theme], set by js/site.js).
+ *
+ * Every physical quantity has one colour everywhere: text, formulas and drawings.
+ *   force  coral    velocity  blue    acceleration  amber
+ *   mass   green    distance  grey    swept area    violet
+ * Drawings read the same colours from these variables (js/site.js › Grav.colors()).
+ */
+
+/* ---------------------------------------------------------------- fonts */
+
+@font-face {
+  font-family: "Source Serif";
+  src: url(../fonts/source-serif-4-opsz.woff2) format("woff2-variations");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif";
+  src: url(../fonts/source-serif-4-italic.woff2) format("woff2-variations");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- colours */
+
+:root {
+  color-scheme: light;
+  --bg: #faf7f0;
+  --bg-raised: #fffdf8;
+  --bg-sunk: #f2eee4;
+  --ink: #1e2124;
+  --ink-soft: #464b51;
+  --muted: #6f747b;
+  --rule: #e3dccd;
+  --rule-strong: #cfc6b4;
+  --link: #275d95;
+  --focus: #275d95;
+  --body-fill: #e6ece9;      /* planets and the Earth in drawings */
+  --body-edge: #8a948f;
+
+  --force: #cf4b35;
+  --vel: #2a67cf;
+  --acc: #a86f12;
+  --mass: #2b7f53;
+  --dist: #6b7280;
+  --area: #7653c0;
+
+  --shadow: 0 1px 2px rgb(60 50 30 / 0.06), 0 6px 24px rgb(60 50 30 / 0.06);
+  --grain-opacity: 0.045;
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+
+/* Dark: one block, applied by the device setting or by the reader's choice. */
+:root[data-theme="dark"] {
+  --bg: #192124;
+  --bg-raised: #20292d;
+  --bg-sunk: #151c1f;
+  --ink: #ece8df;
+  --ink-soft: #cbc7be;
+  --muted: #979ca2;
+  --rule: #313b40;
+  --rule-strong: #46525a;
+  --link: #8cb8ff;
+  --focus: #8cb8ff;
+  --body-fill: #2c383c;
+  --body-edge: #7f8d92;
+  --force: #ff7c66;
+  --vel: #7aa9ff;
+  --acc: #efb54d;
+  --mass: #6ccf96;
+  --dist: #a4aab2;
+  --area: #b99ef6;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.25);
+  --grain-opacity: 0.06;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #192124;
+    --bg-raised: #20292d;
+    --bg-sunk: #151c1f;
+    --ink: #ece8df;
+    --ink-soft: #cbc7be;
+    --muted: #979ca2;
+    --rule: #313b40;
+    --rule-strong: #46525a;
+    --link: #8cb8ff;
+    --focus: #8cb8ff;
+    --body-fill: #2c383c;
+    --body-edge: #7f8d92;
+    --force: #ff7c66;
+    --vel: #7aa9ff;
+    --acc: #efb54d;
+    --mass: #6ccf96;
+    --dist: #a4aab2;
+    --area: #b99ef6;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.25);
+    --grain-opacity: 0.06;
+  }
+}
+
+.q-force { color: var(--force); }
+.q-vel   { color: var(--vel); }
+.q-acc   { color: var(--acc); }
+.q-mass  { color: var(--mass); }
+.q-dist  { color: var(--dist); }
+.q-area  { color: var(--area); }
+
+/* ---------------------------------------------------------------- page */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: clamp(18px, 1rem + 0.35vw, 20.5px);
+  line-height: 1.62;
+  font-kerning: normal;
+  font-variant-numeric: proportional-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A faint paper (or chalk-dust) grain over everything; drawn once, never animated. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > * { position: relative; z-index: 1; }
+
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
+a:hover { text-decoration-thickness: 0.12em; }
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+::selection { background: color-mix(in srgb, var(--vel) 25%, transparent); }
+
+.sans, button, input, select, .site-header, .pager, .label, figcaption, .readout, .chip {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.skip {
+  position: absolute; left: -999px; top: 0.5rem;
+  background: var(--bg-raised); padding: 0.5rem 1rem; border-radius: 8px; z-index: 10;
+}
+.skip:focus { left: 0.5rem; }
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: max(0.9rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 0.9rem max(1.25rem, env(safe-area-inset-left));
+  font-size: 15px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: 0.01em;
+  font-family: "Source Serif", Georgia, serif; font-size: 19px;
+}
+.brand svg { width: 30px; height: 30px; }
+.header-links { display: flex; align-items: center; gap: 0.35rem; }
+.header-links a {
+  color: var(--ink-soft); text-decoration: none; padding: 0.55rem 0.7rem; border-radius: 10px;
+}
+.header-links a:hover { background: var(--bg-sunk); color: var(--ink); }
+
+.icon-button {
+  display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
+}
+.icon-button:hover { background: var(--bg-sunk); color: var(--ink); }
+.icon-button svg { width: 22px; height: 22px; }
+
+.progress {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+  background: var(--ink-soft); opacity: 0.45; z-index: 20;
+}
+
+/* ---------------------------------------------------------------- reading column */
+
+main { padding: 0 max(1.25rem, env(safe-area-inset-left)) 2rem max(1.25rem, env(safe-area-inset-right)); }
+
+.column { max-width: 37rem; margin: 0 auto; }
+.wide { max-width: 46rem; margin-left: auto; margin-right: auto; }
+
+.hero { max-width: 37rem; margin: clamp(2.5rem, 8vh, 6rem) auto clamp(3rem, 9vh, 6rem); }
+.kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 0.9rem;
+}
+h1 {
+  font-size: clamp(2.35rem, 1.6rem + 3.2vw, 3.6rem);
+  line-height: 1.06;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.4rem;
+  text-wrap: balance;
+}
+.lead { font-size: 1.16em; line-height: 1.55; color: var(--ink-soft); margin: 0; text-wrap: pretty; }
+.lead + .lead { margin-top: 1em; }
+
+h2 {
+  font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.15; font-weight: 580; letter-spacing: -0.01em;
+  margin: 0 0 1rem; text-wrap: balance;
+}
+h3 { font-size: 1.15em; line-height: 1.3; font-weight: 620; margin: 0 0 0.6rem; }
+
+p { margin: 0 0 1em; text-wrap: pretty; hyphens: manual; }
+strong { font-weight: 640; }
+em { font-style: italic; }
+
+/* One idea per screen: steps stand apart, with plenty of air. */
+.step { margin: 0 auto clamp(4.5rem, 14vh, 8rem); }
+.step-head { max-width: 37rem; margin: 0 auto 1.1rem; }
+.step-number {
+  display: inline-grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  border: 1.5px solid var(--rule-strong); color: var(--muted);
+  font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin-bottom: 0.85rem;
+}
+
+/* Gentle arrival as a step scrolls into view (off with Reduce Motion, and without JavaScript). */
+.js .step.reveal { opacity: 0; transform: translateY(14px); }
+.js .step.reveal.seen { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .step.reveal { opacity: 1; transform: none; }
+}
+
+.aside {
+  border-left: 2px solid var(--rule-strong);
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.94em;
+  margin: 1.4rem 0;
+}
+
+blockquote.quote {
+  margin: 1.6rem 0; padding: 0;
+  font-style: italic; font-size: 1.12em; line-height: 1.5; color: var(--ink);
+}
+blockquote.quote p { margin: 0 0 0.4rem; }
+blockquote.quote footer {
+  font: 400 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-style: normal; color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- math */
+
+.katex { font-size: 1.06em; }
+.katex-display {
+  margin: 1.1em 0;
+  overflow-x: auto; overflow-y: hidden;
+  padding: 0.25em 0.1em;
+  -webkit-overflow-scrolling: touch;
+}
+.js .math-pending { visibility: hidden; } /* until KaTeX has drawn it (js/site.js) */
+
+/* ---------------------------------------------------------------- figures */
+
+figure { margin: 2rem auto; }
+figure svg, figure canvas { display: block; width: 100%; height: auto; }
+figure.fig svg { max-width: 34rem; margin: 0 auto; } /* drawings stay a comfortable size on a wide screen */
+figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 0.7rem auto 0; max-width: 34rem; text-align: center; }
+.figure-ink { stroke: var(--ink); color: var(--ink); }
+
+svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+/* ---------------------------------------------------------------- worked problems */
+
+.worked {
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  box-shadow: var(--shadow);
+  margin: 2rem auto;
+}
+.label {
+  display: inline-block;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.6rem;
+}
+.worked ol { list-style: none; counter-reset: s; margin: 1.2rem 0 0; padding: 0; }
+.worked ol > li { counter-increment: s; position: relative; padding-left: 2.2rem; margin-bottom: 1.15rem; }
+.worked ol > li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: 0.15em;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bg-sunk); color: var(--ink-soft);
+  font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.given { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0.4rem 0 0; }
+.given dt { color: var(--muted); }
+.given dd { margin: 0; }
+.units {
+  font-size: 0.92em; color: var(--ink-soft);
+  border-top: 1px dashed var(--rule-strong);
+  padding-top: 0.8rem; margin-top: 0.4rem;
+}
+.answer {
+  margin-top: 1.2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem;
+  background: var(--bg);
+}
+.answer p:last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- interactive pieces */
+
+.lab {
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: clamp(0.75rem, 2.5vw, 1.25rem);
+  margin: 2rem auto;
+}
+.lab-title { padding: 0.35rem 0.45rem 0; }
+.lab-title p { color: var(--ink-soft); font-size: 0.95em; margin: 0.2rem 0 0.4rem; }
+.stage {
+  position: relative;
+  border-radius: 16px;
+  background: var(--bg-sunk);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage canvas { display: block; width: 100%; height: 100%; }
+.stage[data-drag] { touch-action: none; } /* only pictures you drag keep the finger from scrolling */
+.stage-note {
+  position: absolute; left: 0.8rem; bottom: 0.6rem; right: 0.8rem;
+  font: 500 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted); pointer-events: none;
+}
+.stage-tag {
+  position: absolute; right: 0.7rem; top: 0.6rem;
+  font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--muted); letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls { padding: 1rem 0.45rem 0.4rem; display: grid; gap: 0.9rem; }
+.control-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.control-label {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  font: 500 15px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink-soft);
+}
+.control-label output, .value { white-space: nowrap; }
+.control-label output, .value {
+  font: 650 17px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+
+/* Range sliders: a big thumb for a thumb. */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 44px; margin: 0;
+  background: transparent; cursor: pointer;
+  --fill: 50%;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px;
+  background: linear-gradient(to right, var(--track-color, var(--vel)) var(--fill), var(--rule-strong) var(--fill));
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule-strong); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--track-color, var(--vel)); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 28px; height: 28px; border-radius: 50%; margin-top: -11px;
+  background: var(--bg-raised); border: 2px solid var(--track-color, var(--vel));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bg-raised); border: 2px solid var(--track-color, var(--vel));
+}
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+
+.ticks { position: relative; height: 1.4rem; margin-top: -0.4rem; font: 500 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; padding-top: 0.45rem; }
+.ticks span::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 0.35rem; background: var(--rule-strong); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* Presets that should sit evenly: four in a row, or two by two on a phone. */
+.chips.even { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr)); }
+
+.chip {
+  min-height: 40px; padding: 0.45rem 0.9rem;
+  border-radius: 999px; border: 1px solid var(--rule-strong);
+  background: transparent; color: var(--ink-soft);
+  font-size: 14.5px; font-weight: 500; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.chip:hover { border-color: var(--ink-soft); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.button {
+  min-height: 46px; padding: 0.6rem 1.35rem;
+  border-radius: 12px; border: 1.5px solid var(--ink);
+  background: var(--ink); color: var(--bg);
+  font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.button.secondary { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.button:hover { filter: brightness(1.08); }
+.button:active { transform: translateY(1px); }
+
+.readouts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--min, 5.6rem), 1fr));
+  gap: 0.5rem; margin: 0;
+}
+.readout { background: var(--bg-sunk); border-radius: 12px; padding: 0.55rem 0.65rem; min-width: 0; }
+.readout dt { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.readout dd { margin: 0.15rem 0 0; font-size: clamp(14.5px, 4vw, 17px); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result {
+  font: 500 15.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink); min-height: 2.9em; margin: 0;
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font: 500 13.5px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: currentColor; }
+
+/* ---------------------------------------------------------------- try it yourself */
+
+.try {
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  margin: 1.5rem auto;
+  background: var(--bg-raised);
+}
+.try > p:first-of-type { margin-top: 0; }
+.try details { margin-top: 0.6rem; }
+.try summary {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 44px; padding: 0.45rem 1rem;
+  border-radius: 12px; border: 1px solid var(--rule-strong);
+  cursor: pointer; list-style: none;
+  font: 600 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink);
+}
+.try summary::-webkit-details-marker { display: none; }
+.try summary::before { content: "＋"; font-weight: 400; color: var(--muted); }
+.try details[open] summary::before { content: "−"; }
+.try details[open] summary { margin-bottom: 1rem; }
+.try details > div { animation: fade 0.35s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .try details > div { animation: none; } }
+
+/* ---------------------------------------------------------------- source, pager, footer */
+
+.source {
+  display: flex; gap: 0.9rem; align-items: flex-start;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 1.2rem 0; margin: 3rem auto; font-size: 0.95em; color: var(--ink-soft);
+}
+.source svg { flex: none; width: 26px; height: 26px; margin-top: 0.15rem; color: var(--muted); }
+.source p { margin: 0; }
+
+.pager {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+  max-width: 37rem; margin: 3rem auto 2rem; font-size: 15px;
+}
+.pager a, .pager span {
+  display: block; padding: 0.9rem 1rem; border-radius: 14px;
+  border: 1px solid var(--rule); text-decoration: none; color: var(--ink);
+}
+.pager a:hover { border-color: var(--rule-strong); background: var(--bg-raised); }
+.pager small { display: block; color: var(--muted); font-size: 12.5px; margin-bottom: 0.15rem; }
+.pager .next { text-align: right; }
+.pager span { color: var(--muted); border-style: dashed; }
+
+.site-footer {
+  max-width: 37rem; margin: 0 auto; padding: 2rem 1.25rem max(2.5rem, env(safe-area-inset-bottom));
+  font: 400 13.5px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted);
+}
+.site-footer a { color: var(--ink-soft); }
+
+/* ---------------------------------------------------------------- contents (home) */
+
+.toc { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+.toc li { border-top: 1px solid var(--rule); }
+.toc li:last-child { border-bottom: 1px solid var(--rule); }
+.toc a, .toc .soon {
+  display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0.75rem; align-items: baseline;
+  padding: 1rem 0.25rem; text-decoration: none; color: var(--ink);
+}
+.toc a:hover { background: var(--bg-raised); }
+.toc .n { font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); }
+.toc .t { font-size: 1.08em; font-weight: 560; }
+.toc .d { display: block; font-size: 0.88em; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
+.toc .soon { color: var(--muted); }
+.toc .tag { font: 500 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); }
+
+/* ---------------------------------------------------------------- tables (constants) */
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5rem 0; }
+table.constants { border-collapse: collapse; width: 100%; font-size: 0.92em; }
+table.constants th, table.constants td { text-align: left; vertical-align: top; padding: 0.75rem 0.6rem; border-bottom: 1px solid var(--rule); }
+table.constants th { font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+table.constants td.v { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.constants .note { display: block; color: var(--muted); font-size: 0.92em; margin-top: 0.25rem; }
+
+/* On a phone the constants become cards rather than a wide table. */
+@media (max-width: 640px) {
+  table.constants thead { display: none; }
+  table.constants, table.constants tbody, table.constants tr, table.constants td { display: block; width: 100%; }
+  table.constants tr { border-bottom: 1px solid var(--rule); padding: 0.8rem 0; }
+  table.constants td { border: 0; padding: 0.15rem 0; }
+  table.constants td.v { white-space: normal; font-size: 1.05em; }
+}
+
+@media (max-width: 420px) {
+  .header-links .hide-small { display: none; }
+}
+
+/* ---------------------------------------------------------------- drawn figures (inline SVG) */
+
+.fig .line { stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; }
+.fig .faint { stroke: var(--rule-strong); fill: none; stroke-width: 1.2; }
+.fig .dash { stroke-dasharray: 3 6; }
+.fig .ground { stroke: var(--ink-soft); stroke-width: 2; }
+.fig .dot { fill: var(--ink); }
+.fig .hollow { fill: var(--bg-raised); stroke: var(--ink); stroke-width: 2; }
+.fig .body { fill: var(--body-fill); stroke: var(--body-edge); stroke-width: 1.4; }
+.fig .t { fill: var(--muted); font-size: 19px; }
+.fig .t-ink { fill: var(--ink); font-size: 15px; }
+.fig .t-math { font-family: "Source Serif", Georgia, serif; font-style: italic; font-size: 25px; }
+.fig .force { stroke: var(--force); } .fig .force-f { fill: var(--force); }
+.fig .vel { stroke: var(--vel); }     .fig .vel-f { fill: var(--vel); }
+.fig .dist { stroke: var(--dist); }   .fig .dist-f { fill: var(--dist); }
+.fig .acc { stroke: var(--acc); }     .fig .acc-f { fill: var(--acc); }
+.fig .w2 { stroke-width: 2.4; }
+
+/* Narrow screens: give the worked problems room to breathe, and their formulas a touch smaller. */
+@media (max-width: 480px) {
+  .worked { padding: 1.1rem 0.95rem; border-radius: 16px; }
+  .worked ol > li { padding-left: 1.85rem; }
+  .worked .katex-display > .katex, .try .katex-display > .katex { font-size: 0.97em; }
+  .given { grid-template-columns: 1fr; gap: 0 0; }
+  .given dd { margin-bottom: 0.4rem; }
+}

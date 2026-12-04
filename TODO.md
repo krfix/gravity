@@ -3,11 +3,14 @@
 Genuinely unfinished work, most important first. Done items move to DEVELOPMENT_LOG.md.
 
 ## Needs the owner
-- [ ] Read `docs/chapter-7.md` and pick what to make from "What could become a screen".
-- [ ] Decide: web page, iOS app, or a web page first (quick to try on the iPhone, no Mac
-      minutes) and the app later.
+- [ ] Look at section 5 (Orbits) on the iPhone and the desktop: OK the look and the tone, or
+      say what to change. The other sections wait for this.
+- [ ] Later: where to put it online (GitHub Pages or Netlify, both free). Nothing is published
+      until the owner says so.
 
-## Next
-- [ ] Propose what to make, with options; mockup first.
-- [ ] Add the build set-up for the chosen platform (`web/` + `web.yml` like Ara, and/or
-      `project.yml` + `build-ipa.yml` like Logbook and Ara).
+## Next (after the OK)
+- [ ] Sections 1–4 and 6–9, same pattern: 1 Kepler, 2 the falling Moon, 3 F = Gm₁m₂/r²,
+      4 Cavendish, 6 tides, 7 galaxies, 8 what gravity is, 9 where Newton breaks down.
+- [ ] Constants and answers for each; second Feynman quote at most.
+- [ ] Check the anchor `I_07.html#Ch7-S4` really opens §7-4 (the site was blocked from here).
+- [ ] Hosting workflow (`web.yml`, GitHub Pages like Ara), run by hand only.

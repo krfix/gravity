@@ -40,7 +40,7 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 1. Work on a branch (the session's own branch), never straight on `main`. Tell the owner the
    branch name when starting work and again at the end.
 2. Push (a push to a branch never builds or publishes). Builds and publishing start by hand,
-   only when the owner asks (workflows to be added once the platform is chosen: `web.yml`
+   only when the owner asks (workflow still to be added: `web.yml`
    on Linux like Ara's, and/or `build-ipa.yml` on a Mac like Logbook's and Ara's).
 3. The owner tries it on the iPhone (web page in Safari, or the IPA with Feather).
 4. "Merge": the branch into `main` (fast-forward when possible; no pull request unless asked).
@@ -61,12 +61,36 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 | --- | --- |
 | The careful reading of Chapter 7: sections, ideas, numbers, figures, slips in the print, since 1963, what could become a screen | `docs/chapter-7.md` |
 | Every number in the chapter, checked | `tools/check_numbers.py` (run: `python3 tools/check_numbers.py`) |
+| The website: plain HTML/CSS/JS, no build step, works from a file and offline | `site/` (`index.html`, one page per section, `constants.html`) |
+| Every constant, with its source (the single source of truth) | `site/js/constants.js` |
+| Physics for simulations (velocity Verlet, escape, period) | `site/js/physics.js` |
+| Shared page code (theme, KaTeX macros, canvas helpers, number formats) | `site/js/site.js`; labs in `site/js/cannon.js`, `orbit-calc.js` |
+| Look: fonts, colours, layout, light/dark | `site/css/site.css` |
+| Offline list (bump `VERSION` when files change) | `site/sw.js` |
+| Answer registry: every number shown, recalculated from constants | `tests/answers.mjs` |
+| Tests: `npm test` (answers, physics, site); `NODE_PATH="$(npm root -g)" npm run screens` (phone/desktop, light/dark, offline; pictures in `test-output/`) | `tests/` |
+| Try it locally: `npm run serve`, then http://localhost:8123 | `tests/serve.mjs` |
 | The source PDF, Chapter 7 only, 11 pages (never committed) | `source/feynman-ch7.pdf`; the owner's upload. A new session has to ask for it again |
 | Ideas and the plan | TODO.md |
 
+## Site rules
+- Each section: the feeling first, the equation after; ≥1 worked problem with every step and
+  units; one thing to play with; "Try it yourself" with a hidden answer; a link to the chapter.
+- Every number shown in a formula is written `\chk{key}{value}` (or `data-check="key"` in
+  text) and has an entry in `tests/answers.mjs`; the check fails on any wrong or unmarked number.
+- Colour per quantity, the same everywhere: force coral, velocity blue, acceleration amber,
+  mass green, distance grey, area violet (KaTeX `\qF \qv \qa \qm \qr \qA`).
+- Quotes from Feynman: at most two on the whole site (`tests/check_site.mjs` counts). Used: 1,
+  §7-4 "It still falls, but the earth curves away…" on `orbits.html`. No photos of him, no
+  `<img>` at all; our own SVG and canvas drawings.
+- Simulations use velocity Verlet and the constants above; `tests/physics_test.mjs` checks
+  energy and orbits over 1,000 laps.
+
 ## Open
-- Chapter 7 read in full and written up (GRAV #1). Next: the owner chooses web page or iOS app,
-  and what to make (`docs/chapter-7.md` › "What could become a screen"); mockup first.
+- Platform chosen (GRAV #1): a website first, plain HTML/CSS/JS in `site/`. Nine sections in
+  the chapter's order; section 5 (Orbits) built first to settle look and tone. Waiting for the
+  owner's OK on it before the other eight (TODO.md).
+- Not published anywhere. Hosting (GitHub Pages or Netlify) only when the owner says so.
 - Modern additions (dark matter, gravitational waves, …) go apart from Feynman's own story and
   are never put in his mouth (`docs/chapter-7.md` › Since 1963).
 

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gravity: why do the planets move?</title>
+<meta name="description" content="An interactive course on gravitation, from Kepler's planets to Newton's law, orbits, tides and galaxies, following Chapter 7 of The Feynman Lectures on Physics.">
+<meta name="theme-color" content="#faf7f0">
+<meta name="grav-sw" content="sw.js">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("grav-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/constants.js"></script>
+<script defer src="js/physics.js"></script>
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Gravity: contents">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-24 16 16)"/><circle cx="7.0" cy="20.0" r="2.6" fill="currentColor"/><circle cx="26.0" cy="8.4" r="1.9" fill="currentColor"/></svg>
+    Gravity
+  </a>
+  <nav class="header-links" aria-label="Site">
+    <a href="index.html" aria-current="page">Contents</a>
+    <a href="constants.html" class="hide-small">Constants</a>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch light or dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <p class="kicker">An interactive companion to Feynman's chapter on gravitation</p>
+  <h1>Why do the planets move?</h1>
+  <p class="lead">One short rule moves the apple that falls from the tree, the Moon around the
+  Earth, the planets around the Sun and the stars around the middle of the galaxy. Finding it was
+  one of the great adventures of the human mind. Understanding it takes an afternoon, and a
+  little patience.</p>
+  <p class="lead">This course follows Chapter&nbsp;7 of <cite>The Feynman Lectures on Physics</cite>,
+  in which Richard Feynman told the story to first-year students at Caltech in the early 1960s,
+  and tries to do it his way: start from what you can see, build the feeling for it first, write
+  the equation only when it's earned, and then work the numbers out properly. Each section has
+  a problem solved step by step, something to play with, and a question to try yourself.</p>
+</section>
+
+<section class="column" aria-labelledby="contents-title">
+  <h2 id="contents-title" class="kicker" style="font-size:13px;margin-bottom:0.6rem">Contents</h2>
+  <ol class="toc">
+    <li><span class="soon"><span class="n">1</span><span class="t">Planets and Kepler's laws<span class="d">Ellipses, equal areas, and Mars's year</span></span><span class="tag">soon</span></span></li>
+    <li><span class="soon"><span class="n">2</span><span class="t">The falling Moon<span class="d">How Newton got from Kepler to 1/r²</span></span><span class="tag">soon</span></span></li>
+    <li><span class="soon"><span class="n">3</span><span class="t">Everything pulls everything<span class="d">F = G m₁ m₂ / r²</span></span><span class="tag">soon</span></span></li>
+    <li><span class="soon"><span class="n">4</span><span class="t">Cavendish weighs the Earth<span class="d">Measuring G on a table top</span></span><span class="tag">soon</span></span></li>
+    <li><a href="orbits.html"><span class="n">5</span><span class="t">Falling around the Earth<span class="d">Orbits, the space station, and escaping for good</span></span><span class="tag">read →</span></a></li>
+    <li><span class="soon"><span class="n">6</span><span class="t">Tides<span class="d">Why there are two bulges, not one</span></span><span class="tag">soon</span></span></li>
+    <li><span class="soon"><span class="n">7</span><span class="t">Stars and galaxies<span class="d">The same law, out to the largest scales</span></span><span class="tag">soon</span></span></li>
+    <li><span class="soon"><span class="n">8</span><span class="t">What is gravity?<span class="d">The field, and gravity next to electricity</span></span><span class="tag">soon</span></span></li>
+    <li><span class="soon"><span class="n">9</span><span class="t">Where Newton breaks down<span class="d">A short, honest look ahead to Einstein</span></span><span class="tag">soon</span></span></li>
+  </ol>
+  <p style="margin-top:1.5rem">Every number used is listed, with its source, on the
+  <a href="constants.html">Constants</a> page.</p>
+</section>
+
+<aside class="source column" aria-label="The source">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.5-1.5 1.2V5.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.5 1.5 1.2V5.5z"/></svg>
+  <p><strong>Read the original.</strong> Feynman's own chapter, “The Theory of Gravitation”, is
+  free to read at
+  <a href="https://www.feynmanlectures.caltech.edu/I_07.html" rel="noopener">feynmanlectures.caltech.edu</a>.
+  This site is a companion to it, in its own words, not a copy.</p>
+</aside>
+</main>
+
+<footer class="site-footer">
+  <p><strong>Gravity</strong> is an interactive companion to Chapter&nbsp;7, “The Theory of
+  Gravitation”, of <cite>The Feynman Lectures on Physics</cite>, Volume&nbsp;I. It is written in its
+  own words and is not affiliated with Caltech or the Feynman estate; the
+  <a href="https://www.feynmanlectures.caltech.edu/" rel="noopener">Lectures</a> are free to read
+  online. It works offline once it has loaded.</p>
+</footer>
+</body>
+</html>

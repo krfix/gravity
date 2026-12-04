@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constants and sources · Gravity</title>
+<meta name="description" content="Every physical constant and measured value used on the Gravity site, with its source.">
+<meta name="theme-color" content="#faf7f0">
+<meta name="grav-sw" content="sw.js">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("grav-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/constants.js"></script>
+<script defer src="js/physics.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/constants-page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Gravity: contents">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-24 16 16)"/><circle cx="7.0" cy="20.0" r="2.6" fill="currentColor"/><circle cx="26.0" cy="8.4" r="1.9" fill="currentColor"/></svg>
+    Gravity
+  </a>
+  <nav class="header-links" aria-label="Site">
+    <a href="index.html">Contents</a>
+    <a href="constants.html" class="hide-small" aria-current="page">Constants</a>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch light or dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <p class="kicker">Reference</p>
+  <h1>Constants and sources</h1>
+  <p class="lead">Every number on this site is worked out from the values below. An automated
+  check recalculates every worked answer from this list, and fails if any number shown on a page
+  is wrong.</p>
+</section>
+
+<section class="wide">
+  <div class="table-wrap">
+    <table class="constants">
+      <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+      <tbody data-role="constants"><tr><td colspan="3">The list needs JavaScript to show.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="column">
+    <p class="aside">Values are rounded on the pages to the precision the problem needs, usually
+    three significant figures. Where a measured value varies (the space station's height, for
+    example), the note says so.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>Gravity</strong> is an interactive companion to Chapter&nbsp;7, “The Theory of
+  Gravitation”, of <cite>The Feynman Lectures on Physics</cite>, Volume&nbsp;I. It is written in its
+  own words and is not affiliated with Caltech or the Feynman estate; the
+  <a href="https://www.feynmanlectures.caltech.edu/" rel="noopener">Lectures</a> are free to read
+  online.</p>
+</footer>
+</body>
+</html>

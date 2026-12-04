@@ -19,3 +19,17 @@ fixed. Newest first.
   which checks every number: all agree (16 ft, ~1/20 inch, ~5 mi/s, 8⅓ light-minutes,
   4.17 × 10⁴², G, sixth power of G). Three slips in the print: "fifteenth century" (sixteenth),
   Roemer "1656" (1676), the moon's "29 days" (27.3 around the earth; the answer barely changes).
+- Owner chose a website (nine sections, Feynman's order, his spirit, our words) and asked for
+  one section built completely first. Built section 5, Orbits (`site/orbits.html`): falling
+  sideways, the round Earth and 8 km/s, Newton's cannon (live simulation, velocity Verlet),
+  the space station's speed and period, "the higher, the slower" (orbit calculator), escape
+  speed, try-it-yourself (√2; geostationary orbit). Plus the contents page, the Constants page
+  with sources, light/dark, offline (service worker), home-screen icons.
+- Checks: `npm test`: 38 numbers on 3 pages recalculated from the constants (fails on any wrong
+  or unmarked number; tried with a wrong 92.9 and a wrong GM: both caught); 12 physics checks
+  (1,000 laps without drift, Kepler's third law, escape within 0.5%; plain Euler fails, as it
+  should); links, offline list, credits, quote count. `npm run screens`: iPhone 13, iPhone SE,
+  desktop × light and dark, no overflow or errors, labs agree with the maths; offline reload.
+- Found and fixed on the way: ball leaving the picture (camera now predicts the orbit), formulas
+  too wide for a phone (split), small labels on figures, uneven buttons, a finger on a picture
+  no longer blocks scrolling, the live text no longer chatters to screen readers.

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbits: falling around the Earth · Gravity</title>
+<meta name="description" content="Why astronauts float, how fast you must go to fall around the Earth, and what it takes to escape. Section 5 of an interactive companion to Feynman's chapter on gravitation.">
+<meta name="theme-color" content="#faf7f0">
+<meta name="grav-sw" content="sw.js">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("grav-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/constants.js"></script>
+<script defer src="js/physics.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/cannon.js"></script>
+<script defer src="js/orbit-calc.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Gravity: contents">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="8.5" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-24 16 16)"/><circle cx="7.0" cy="20.0" r="2.6" fill="currentColor"/><circle cx="26.0" cy="8.4" r="1.9" fill="currentColor"/></svg>
+    Gravity
+  </a>
+  <nav class="header-links" aria-label="Site">
+    <a href="index.html">Contents</a>
+    <a href="constants.html" class="hide-small">Constants</a>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch light or dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ opening -->
+<section class="hero">
+  <p class="kicker">Section 5 of 9 · Orbits</p>
+  <h1>Falling around the Earth</h1>
+  <p class="lead">Astronauts on the space station float, and it is tempting to think that gravity
+  has simply run out up there. It hasn't. At the station's height the Earth still pulls with
+  <span data-check="iss_g_pct">88</span>&nbsp;percent of the strength it has at the ground.</p>
+  <p class="lead">The astronauts float because they are <em>falling</em>. So is the station, and
+  everything in it, all together, all the time. They just never hit the ground. How can anything
+  fall forever and never land? And how fast must it go? Let's work it out.</p>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="step" id="sideways">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">1</span>
+    <h2>Going sideways doesn't change falling</h2>
+  </div>
+  <div class="column">
+    <p>Hold two balls at the same height. Drop one, and at the same instant throw the other
+    straight out sideways. Which lands first?</p>
+    <p>Neither. They hit the floor together. The sideways motion doesn't slow the falling down
+    or speed it up: the two go on side by side, each minding its own business. Feynman shows it
+    with a little machine in which one ball rolls off a track just as a switch lets a second
+    ball drop beside it. However fast the first one comes off, the two always meet in mid-air,
+    at the same depth at the same moment.</p>
+  </div>
+
+  <figure class="wide fig" aria-labelledby="fig1-cap">
+    <svg viewBox="0 -6 520 292" role="img" aria-label="Snapshots of a dropped ball and a ball thrown sideways at equal moments: at every moment both are at the same height.">
+      <defs>
+        <marker id="ah-vel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="vel-f"/></marker>
+        <marker id="ah-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="force-f"/></marker>
+      </defs>
+      <g class="faint dash">
+        <line x1="40" y1="30" x2="470" y2="30"/><line x1="40" y1="44" x2="470" y2="44"/>
+        <line x1="40" y1="86" x2="470" y2="86"/><line x1="40" y1="156" x2="470" y2="156"/>
+        <line x1="40" y1="254" x2="470" y2="254"/>
+      </g>
+      <line x1="30" y1="266" x2="490" y2="266" class="line ground"/>
+      <polyline class="line dash" points="100.0,30.0 108.5,30.1 117.0,30.6 125.5,31.3 134.0,32.2 142.5,33.5 151.0,35.0 159.5,36.9 168.0,39.0 176.5,41.3 185.0,44.0 193.5,46.9 202.0,50.2 210.5,53.7 219.0,57.4 227.5,61.5 236.0,65.8 244.5,70.5 253.0,75.4 261.5,80.5 270.0,86.0 278.5,91.7 287.0,97.8 295.5,104.1 304.0,110.6 312.5,117.5 321.0,124.6 329.5,132.1 338.0,139.8 346.5,147.7 355.0,156.0 363.5,164.5 372.0,173.4 380.5,182.5 389.0,191.8 397.5,201.5 406.0,211.4 414.5,221.7 423.0,232.2 431.5,242.9 440.0,254.0"/>
+      <g class="dot">
+        <circle cx="60" cy="30" r="8"/><circle cx="60" cy="44" r="8"/><circle cx="60" cy="86" r="8"/><circle cx="60" cy="156" r="8"/><circle cx="60" cy="254" r="8"/>
+      </g>
+      <g class="hollow">
+        <circle cx="100" cy="30" r="8"/><circle cx="185" cy="44" r="8"/><circle cx="270" cy="86" r="8"/><circle cx="355" cy="156" r="8"/><circle cx="440" cy="254" r="8"/>
+      </g>
+      <line x1="112" y1="30" x2="160" y2="30" class="vel w2" marker-end="url(#ah-vel)"/>
+      <text x="60" y="14" class="t" text-anchor="middle">dropped</text>
+      <text x="112" y="12" class="t">thrown sideways</text>
+      <text x="514" y="50" class="t" text-anchor="end">1 s</text><text x="514" y="92" class="t" text-anchor="end">2 s</text>
+      <text x="514" y="162" class="t" text-anchor="end">3 s</text><text x="514" y="248" class="t" text-anchor="end">4 s</text>
+    </svg>
+    <figcaption id="fig1-cap">Snapshots at equal moments, one second apart. The thrown ball
+    (open circles) travels sideways, but at every moment it is exactly as low as the dropped one.</figcaption>
+  </figure>
+
+  <div class="column">
+    <p>Near the ground, anything let go falls, in its first second,</p>
+    <p class="math-pending">\[ \begin{aligned} \qr{s} &= \tfrac12\,\qa{g}\,t^2 = \tfrac12 \times \chk{g_disp}{9.81}\unit{m/s^2} \times (1\unit{s})^2 \\ &\approx \chk{fall_1s}{4.9}\unit{m}. \end{aligned} \]</p>
+    <p>Thrown sideways, it still falls 4.9&nbsp;metres in that second, however hard you throw it.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="step" id="round">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">2</span>
+    <h2>But the Earth is round</h2>
+  </div>
+  <div class="column">
+    <p>On a flat Earth that would be the end of the story. Throw harder and the ball lands
+    farther away, but it always lands.</p>
+    <p>The Earth isn't flat. Its surface curves away below any level line. Stand on a beach and
+    look straight out to sea: a few kilometres out, the water is already a little below the line
+    of your gaze, which is why ships disappear hull first.</p>
+    <p>So here is the question. How far must you go along a level line before the ground has
+    dropped 4.9&nbsp;metres below it? If you can cover that distance sideways in one second, then
+    in that second you fall 4.9&nbsp;metres, and the ground falls away by 4.9&nbsp;metres too. You
+    end the second exactly as high above the ground as you began. The next second, the same
+    again. You keep falling, and you never get any lower. That is an orbit.</p>
+  </div>
+
+  <figure class="wide fig" aria-labelledby="fig2-cap">
+    <svg viewBox="0 0 520 300" role="img" aria-label="A ball moving sideways from the top of the curved Earth. Without gravity it would go straight on along the level line, a distance x; gravity pulls it down a distance s; meanwhile the ground has curved away by the same s.">
+      <defs>
+        <marker id="ah2-vel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="vel-f"/></marker>
+        <marker id="ah2-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="force-f"/></marker>
+      </defs>
+      <circle cx="190" cy="420" r="340" class="body"/>
+      <line x1="190" y1="80" x2="500" y2="80" class="faint dash"/>
+      <line x1="190" y1="80" x2="190" y2="300" class="line dist"/>
+      <line x1="440" y1="80" x2="279.1" y2="300" class="line dist"/>
+      <path d="M190 80 h14 v14 h-14" class="faint"/>
+      <line x1="196" y1="66" x2="434" y2="66" class="dist"/>
+      <line x1="190" y1="58" x2="190" y2="70" class="dist"/><line x1="440" y1="58" x2="440" y2="70" class="dist"/>
+      <text x="306" y="58" class="t-math dist-f">x</text>
+      <line x1="440" y1="92" x2="400" y2="137" class="force w2" marker-end="url(#ah2-force)"/>
+      <text x="446" y="126" class="t-math dist-f">s</text>
+      <text x="168" y="250" class="t-math dist-f">R</text>
+      <text x="332" y="244" class="t-math dist-f">R</text>
+      <circle cx="440" cy="80" r="8" class="hollow"/>
+      <circle cx="391.4" cy="146.1" r="8" class="dot"/>
+      <circle cx="190" cy="80" r="8" class="dot"/>
+      <line x1="202" y1="80" x2="246" y2="80" class="vel w2" marker-end="url(#ah2-vel)"/>
+      <text x="514" y="22" class="t" text-anchor="end">straight on,</text><text x="514" y="44" class="t" text-anchor="end">without gravity</text>
+      <text x="8" y="60" class="t">start, moving</text>
+      <text x="8" y="82" class="t">sideways</text>
+      <text x="508" y="196" class="t" text-anchor="end">a second later,</text>
+      <text x="508" y="218" class="t" text-anchor="end">just as high</text>
+            <text x="506" y="292" class="t" text-anchor="end">not to scale</text>
+    </svg>
+    <figcaption id="fig2-cap">Without gravity the ball would go straight on along the level line.
+    Gravity pulls it down a distance <i>s</i>; the ground has curved away by the same amount. The
+    drawing is hugely exaggerated: really, <i>s</i> is 4.9&nbsp;m and <i>x</i> about 8&nbsp;km.</figcaption>
+  </figure>
+
+  <div class="worked wide" id="problem-speed">
+    <span class="label">Worked problem</span>
+    <h3>How fast must you go to fall around the Earth?</h3>
+    <dl class="given">
+      <dt>Earth's radius</dt><dd class="math-pending">\(\qr R = \chk{R_km}{6{,}371}\unit{km} = \chk{R_m}{6.371\times10^{6}}\unit{m}\)</dd>
+      <dt>Fall in 1&nbsp;s</dt><dd class="math-pending">\(\qr s = \chk{fall_1s_3}{4.90}\unit{m}\)</dd>
+    </dl>
+    <ol>
+      <li>Go a distance \(\qr x\) along the level line. The line from the Earth's centre to where
+      you are is the long side of a right-angled triangle whose other sides are \(\qr R\) and
+      \(\qr x\). Its length is \(\qr R + \qr s\), so by Pythagoras
+      <p class="math-pending">\[ (\qr R + \qr s)^2 = \qr R^2 + \qr x^2 . \]</p></li>
+      <li>Multiply out: \(\qr R^2 + 2\qr R\qr s + \qr s^2 = \qr R^2 + \qr x^2\), so
+      \(\qr x^2 = 2\qr R\qr s + \qr s^2\). Now \(\qr s\) is a few metres and \(\qr R\) is millions
+      of metres, so \(\qr s^2\) is tiny next to \(2\qr R\qr s\). Leave it out:
+      <p class="math-pending">\[ \qr x \approx \sqrt{2\qr R\qr s}. \]</p></li>
+      <li>Put in the numbers:
+      <p class="math-pending">\[ \begin{aligned} \qr x &\approx \sqrt{2 \times 6.371\times10^{6}\unit{m} \times 4.90\unit{m}} \\ &= \chk{x_drop_m}{7.9\times10^{3}}\unit{m} = \chk{x_drop_km}{7.9}\unit{km}. \end{aligned} \]</p>
+      <p class="units">Units: \(\sqrt{\mathrm{m}\times\mathrm{m}} = \mathrm{m}\). ✓ A length, as it should be.</p></li>
+      <li>So you must cover about 7.9&nbsp;km sideways every second.</li>
+      <li>A second way, to check. Anything going round a circle of radius \(\qr r\) at speed
+      \(\qv v\) must be pulled towards the centre hard enough to give it an acceleration
+      \(\qv v^2/\qr r\), like a stone whirled on a string. Skimming the ground, gravity provides
+      \(\qa g\). So \(\qv v^2/\qr R = \qa g\), and
+      <p class="math-pending">\[ \begin{aligned} \qv v &= \sqrt{\qa g \qr R} \\ &= \sqrt{9.81\unit{m/s^2} \times 6.371\times10^{6}\unit{m}} \\ &= \chk{v_sqrt_gR}{7.9}\unit{km/s}. \end{aligned} \]</p>
+      <p class="units">Units: \(\sqrt{\mathrm{m\,s^{-2}}\times\mathrm{m}} = \sqrt{\mathrm{m^2\,s^{-2}}} = \mathrm{m/s}\). ✓ The same answer.</p></li>
+    </ol>
+    <div class="answer">
+      <p><strong>About 7.9&nbsp;km/s</strong>, roughly <span data-check="v_ground_kmh">28,000</span>&nbsp;km/h.
+      Feynman, working in miles, finds the same speed: very close to
+      <span data-check="v_ground_mi">5</span>&nbsp;miles a second.</p>
+    </div>
+  </div>
+
+  <div class="column">
+    <p class="aside">At ground level, of course, the air would stop you long before you got round.
+    Real satellites fly above it.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="step" id="cannon">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">3</span>
+    <h2>Newton's cannon</h2>
+  </div>
+  <div class="column">
+    <p>Newton imagined exactly this, and drew it, in a little book he wrote around 1685: a cannon
+    on a mountain so high that it stands above the air, firing straight out, faster and faster.
+    You can try it.</p>
+    <p>Our mountain is <span data-check="h_iss_km">420</span>&nbsp;km tall, as high as the
+    International Space Station flies, and it is drawn to scale. No real mountain is anything like
+    it: Everest would be thinner than a line here. The air (to 100&nbsp;km) is the faint band
+    around the Earth. We leave out the air's drag and the Earth's turning; everything else is
+    worked out properly, step by step, from the pull of gravity alone.</p>
+  </div>
+
+  <div class="lab wide" data-lab="cannon">
+    <div class="stage" style="aspect-ratio: 1 / 0.92">
+      <canvas role="img" aria-label="Newton's cannon: the Earth, a mountain 420 km tall, and the path of each shot. What happens is described in words below the controls."></canvas>
+      <span class="stage-tag" data-role="tag" aria-hidden="true"></span>
+    </div>
+    <div class="controls">
+      <div>
+        <label class="control-label" for="cannon-speed">Launch speed <output data-role="speed-out" for="cannon-speed">6.00 km/s</output></label>
+        <input id="cannon-speed" type="range" min="0.5" max="12" step="0.01" value="6" data-role="speed">
+        <div class="ticks" aria-hidden="true">
+          <span data-tick="7.66">circle</span>
+          <span data-tick="10.83">escape</span>
+        </div>
+      </div>
+      <div class="chips even" role="group" aria-label="Try these speeds">
+        <button class="chip" type="button" data-role="preset" data-speed="5">Falls back</button>
+        <button class="chip" type="button" data-role="preset" data-speed="7.66">Circle</button>
+        <button class="chip" type="button" data-role="preset" data-speed="9.5">Ellipse</button>
+        <button class="chip" type="button" data-role="preset" data-speed="11.5">Escapes</button>
+      </div>
+      <div class="control-row">
+        <button class="button" type="button" data-role="fire">Fire</button>
+        <button class="button secondary" type="button" data-role="clear">Clear</button>
+      </div>
+      <p class="result" data-role="result" aria-live="polite"></p>
+      <dl class="readouts">
+        <div class="readout"><dt>Speed</dt><dd data-out="speed">—</dd></div>
+        <div class="readout"><dt>Height</dt><dd data-out="height">—</dd></div>
+        <div class="readout"><dt>Time</dt><dd data-out="time">—</dd></div>
+      </dl>
+      <div class="legend" aria-hidden="true">
+        <span class="q-vel"><i></i>velocity</span>
+        <span class="q-force"><i></i>pull of gravity</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="column">
+    <h3>What to notice</h3>
+    <p><strong>Slower than <span data-check="v_circ_iss">7.66</span>&nbsp;km/s</strong>, the ball
+    falls back. The faster you fire, the farther it goes, and the more the ground curves away
+    beneath it.</p>
+    <p><strong>At 7.66&nbsp;km/s</strong> it falls exactly as fast as the ground curves away: a
+    circle, at the same height all the way round. That is a little less than the 7.9&nbsp;km/s we
+    found at the ground, because up here the pull is weaker.</p>
+    <p><strong>Faster still</strong>, it climbs on the far side of the Earth and comes back: an
+    ellipse, with the Earth's centre at one focus. That is Kepler's first law, appearing all by
+    itself out of the pull of gravity.</p>
+    <p><strong>At <span data-check="v_esc_iss">10.8</span>&nbsp;km/s and above</strong>, it never
+    comes back at all.</p>
+
+    <h3>Watch the arrows</h3>
+    <p>The <span class="q-vel">blue arrow</span> is the ball's velocity; the
+    <span class="q-force">coral arrow</span> is the pull of gravity, always aimed at the Earth's
+    centre, and weaker the farther away the ball is. On the circle the two are exactly at right
+    angles. The pull never speeds the ball up or slows it down; it only bends its path. That was
+    Newton's great insight: to keep something going round, you don't need a push <em>along</em>
+    the way, only a pull towards the middle. On an ellipse the pull leans back while the ball is
+    climbing, slowing it down, and forward as it falls back in, speeding it up.</p>
+
+    <blockquote class="quote">
+      <p>“It still falls, but the earth curves away, so it falls ‘around’ the earth.”</p>
+      <footer>Richard Feynman, <cite>The Feynman Lectures on Physics</cite>, Vol.&nbsp;I, §7-4</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="step" id="iss">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">4</span>
+    <h2>The space station's speed, and its day</h2>
+  </div>
+  <div class="column">
+    <p>The space station is the cannon's gentlest circle. How fast does it go, and how long does
+    one lap take? We need one new idea: the general rule for a circular orbit at any height.</p>
+  </div>
+
+  <div class="worked wide" id="problem-iss">
+    <span class="label">Worked problem</span>
+    <h3>How fast does the space station go, and how long is one lap?</h3>
+    <dl class="given">
+      <dt>Earth's pull</dt><dd class="math-pending">\(G\qm M = \chk{GM_disp}{3.986\times10^{14}}\unit{m^3/s^2}\)</dd>
+      <dt>Earth's radius</dt><dd class="math-pending">\(\qr R = 6{,}371\unit{km}\)</dd>
+      <dt>Height</dt><dd class="math-pending">\(h = 420\unit{km}\)</dd>
+    </dl>
+    <ol>
+      <li>The orbit's radius is measured from the Earth's centre:
+      <p class="math-pending">\[ \begin{aligned} \qr r &= \qr R + h = 6{,}371\unit{km} + 420\unit{km} \\ &= \chk{iss_r_km}{6{,}791}\unit{km} = \chk{iss_r_m}{6.791\times10^{6}}\unit{m}. \end{aligned} \]</p></li>
+      <li>To go round a circle, a mass \(\qm m\) needs a pull of \(\qm m\qv v^2/\qr r\) towards the
+      centre. Gravity provides \(G\qm M\qm m/\qr r^2\). In a circular orbit the two are the same:
+      <p class="math-pending">\[ \frac{\qm m\,\qv v^2}{\qr r} = \frac{G\qm M\qm m}{\qr r^2} \]</p>
+      <p class="math-pending">so that\[ \qv v = \sqrt{\frac{G\qm M}{\qr r}} . \]</p>
+      The satellite's own mass \(\qm m\) has cancelled. A feather and a space station need the
+      same speed at the same height. That is why the astronauts float: they and their station
+      fall together, side by side.</li>
+      <li>Put in the numbers:
+      <p class="math-pending">\[ \begin{aligned} \qv v &= \sqrt{\frac{3.986\times10^{14}\unit{m^3/s^2}}{6.791\times10^{6}\unit{m}}} \\ &= \chk{iss_v_ms}{7.66\times10^{3}}\unit{m/s}. \end{aligned} \]</p>
+      <p class="units">Units: \(\sqrt{\mathrm{m^3\,s^{-2}}/\mathrm{m}} = \sqrt{\mathrm{m^2\,s^{-2}}} = \mathrm{m/s}\). ✓</p></li>
+      <li>One lap is the circumference \(2\pi\qr r\), covered at speed \(\qv v\):
+      <p class="math-pending">\[ \begin{aligned} T &= \frac{2\pi\qr r}{\qv v} = \frac{2\pi \times 6.791\times10^{6}\unit{m}}{7.66\times10^{3}\unit{m/s}} \\ &= \chk{iss_T_s}{5.57\times10^{3}}\unit{s} = \chk{iss_T_min}{92.8}\unit{min}. \end{aligned} \]</p>
+      <p class="units">Units: \(\mathrm{m} \div \mathrm{m/s} = \mathrm{s}\). ✓</p></li>
+      <li>A day has 1,440 minutes, so the station goes round \(1440 / 92.8 \approx \chk{iss_per_day}{15.5}\) times a day.</li>
+    </ol>
+    <div class="answer">
+      <p><strong>7.66&nbsp;km/s</strong> (about <span data-check="iss_v_kmh">27,600</span>&nbsp;km/h),
+      and <strong>92.8&nbsp;minutes</strong> a lap. The crew sees a sunrise about every hour and a
+      half.</p>
+    </div>
+  </div>
+
+  <div class="column">
+    <h3>So is there gravity up there?</h3>
+    <p>Plenty. The pull at the station's height is
+    <span class="math-pending">\(G\qm M/\qr r^2 = 3.986\times10^{14} / (6.791\times10^{6})^2 = \chk{iss_g}{8.64}\unit{m/s^2}\)</span>,
+    against <span class="math-pending">\(G\qm M/\qr R^2 = \chk{g_surface_GM}{9.82}\unit{m/s^2}\)</span>
+    at the ground: <span data-check="iss_g_pct">88</span>&nbsp;percent as strong. Gravity hasn't
+    gone. Everything is just falling together.</p>
+    <p class="aside">Why use \(G\qm M\) as one number? Because satellites measure the product
+    directly, to about ten digits, while \(G\) on its own is known only to about five (Section 4
+    tells that story). All the values are on the <a href="constants.html">Constants</a> page.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="step" id="higher">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">5</span>
+    <h2>The higher, the slower</h2>
+  </div>
+  <div class="column">
+    <p>Move the circle farther out and two things happen. The pull gets weaker, as \(1/\qr r^2\),
+    so the speed needed drops; and the way round gets longer. Together they make the time for one
+    lap grow as the \(3/2\) power of the radius:</p>
+    <p class="math-pending">\[ T = \frac{2\pi \qr r}{\qv v} = 2\pi\sqrt{\frac{\qr r^3}{G\qm M}} . \]</p>
+    <p>That is Kepler's third law, found from the planets' motions (Section 1), now with a reason
+    behind it. Slide the orbit out and watch the satellite slow to a crawl. Every orbit here runs
+    at the same speeded-up time.</p>
+  </div>
+
+  <div class="lab wide" data-lab="orbit-calc">
+    <div class="stage" style="aspect-ratio: 1 / 0.8">
+      <canvas role="img" aria-label="A circular orbit drawn to scale around the Earth, with a satellite going round. The numbers are given below."></canvas>
+    </div>
+    <div class="controls">
+      <div>
+        <label class="control-label" for="orbit-radius">Distance from Earth's centre <output data-out="radius" for="orbit-radius">—</output></label>
+        <input id="orbit-radius" type="range" min="0" max="1000" step="1" value="0" data-role="radius" style="--track-color: var(--dist)">
+      </div>
+      <div class="chips even" role="group" aria-label="Real orbits">
+        <button class="chip" type="button" data-radius="6791" data-note="The space station: the cannon's circle.">Space station</button>
+        <button class="chip" type="button" data-radius="26560" data-note="GPS satellites: twice around a day.">GPS</button>
+        <button class="chip" type="button" data-radius="42164" data-note="Geostationary: once around in exactly one turn of the Earth, so over the equator it hangs above the same spot. That's where TV satellites live.">Geostationary</button>
+        <button class="chip" type="button" data-radius="384400" data-note="The Moon, with the Earth's pull alone (see below).">The Moon</button>
+      </div>
+      <dl class="readouts" style="--min: 8rem">
+        <div class="readout"><dt>Height</dt><dd data-out="height">—</dd></div>
+        <div class="readout"><dt>Speed</dt><dd data-out="speed" class="q-vel">—</dd></div>
+        <div class="readout"><dt>One lap</dt><dd data-out="period">—</dd></div>
+        <div class="readout"><dt>Laps</dt><dd data-out="laps">—</dd></div>
+      </dl>
+      <p class="result" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="column">
+    <p>The Moon is a satellite like any other: put in its distance and the rule gives
+    <span data-check="moon_T_earth">27.5</span>&nbsp;days. The real month (once round relative to
+    the stars) is <span data-check="T_moon_disp">27.3</span>&nbsp;days. The small difference is
+    honest: the Moon is heavy enough that the Earth and Moon swing round each other, and with
+    the Moon's own pull added in, the rule gives
+    <span data-check="moon_T_both">27.3</span>&nbsp;days. Section 2 takes this further: it is
+    how Newton first tested his law.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="step" id="escape">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">6</span>
+    <h2>Escaping for good</h2>
+  </div>
+  <div class="column">
+    <p>Throw a ball straight up. It slows, stops, and falls back. Throw harder and it goes higher.
+    If gravity were equally strong at every height, it would always come back, however hard you
+    threw.</p>
+    <p>But the pull weakens with height, and quickly. Each kilometre of climbing costs less than
+    the one before, so much less that the total cost of climbing <em>all the way out</em> is
+    finite. Pay it with speed at the start and you never come back.</p>
+  </div>
+
+  <div class="worked wide" id="problem-escape">
+    <span class="label">Worked problem</span>
+    <h3>What speed escapes the Earth?</h3>
+    <dl class="given">
+      <dt>Earth's pull</dt><dd class="math-pending">\(G\qm M = 3.986\times10^{14}\unit{m^3/s^2}\)</dd>
+      <dt>Earth's radius</dt><dd class="math-pending">\(\qr R = 6.371\times10^{6}\unit{m}\)</dd>
+    </dl>
+    <ol>
+      <li>Moving at speed \(\qv v\), a mass \(\qm m\) carries energy of motion
+      \(\tfrac12\qm m\qv v^2\). That is what it has to spend.</li>
+      <li>The cost is the work done against gravity, all the way from the ground to very far
+      away: force times distance, added up while the force \(G\qm M\qm m/\qr r^2\) keeps getting
+      weaker. That sum (the area under the force curve, a standard piece of calculus) comes to
+      <p class="math-pending">\[ \int_{\qr R}^{\infty} \frac{G\qm M\qm m}{\qr r^2}\,d\qr r = \frac{G\qm M\qm m}{\qr R} . \]</p></li>
+      <li>You just escape when what you have equals what it costs:
+      <p class="math-pending">\[ \tfrac12\qm m\qv v^2 = \frac{G\qm M\qm m}{\qr R} \]</p>
+      <p class="math-pending">so that\[ \qv v_\text{esc} = \sqrt{\frac{2G\qm M}{\qr R}} . \]</p>
+      Once again \(\qm m\) cancels: the same speed for a pebble and for a rocket.</li>
+      <li>Put in the numbers:
+      <p class="math-pending">\[ \begin{aligned} \qv v_\text{esc} &= \sqrt{\frac{2\times 3.986\times10^{14}\unit{m^3/s^2}}{6.371\times10^{6}\unit{m}}} \\ &= \chk{v_esc_ms}{1.12\times10^{4}}\unit{m/s} = \chk{v_esc_ground}{11.2}\unit{km/s}. \end{aligned} \]</p>
+      <p class="units">Units: \(\sqrt{\mathrm{m^3\,s^{-2}}/\mathrm{m}} = \mathrm{m/s}\). ✓</p></li>
+      <li>From the top of the cannon's mountain, \(\qr r = 6.791\times10^{6}\unit{m}\), the same
+      rule gives \(\sqrt{2G\qm M/\qr r} = \chk{v_esc_iss}{10.8}\unit{km/s}\): the escape mark on the
+      cannon's slider.</li>
+    </ol>
+    <div class="answer">
+      <p><strong>11.2&nbsp;km/s</strong> from the ground (about
+      <span data-check="v_esc_kmh">40,300</span>&nbsp;km/h), leaving out the air.</p>
+    </div>
+  </div>
+
+  <div class="column">
+    <p class="aside">Feynman's chapter on gravitation doesn't do this calculation, because it needs
+    the idea of energy, which comes in his chapters 13 and 14. But it follows from the same
+    \(1/\qr r^2\) law, and nothing else.</p>
+  </div>
+</section>
+
+<!-- ============================================================ try it -->
+<section class="step" id="try">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">?</span>
+    <h2>Try it yourself</h2>
+  </div>
+
+  <div class="try wide">
+    <p><strong>1.</strong> From the cannon's mountain, the circle needs 7.66&nbsp;km/s and escape
+    needs 10.8&nbsp;km/s. At the ground, 7.9 and 11.2. Each time, escape is about
+    <span data-check="sqrt2">1.41</span> times the circle speed. Coincidence?</p>
+    <details>
+      <summary>Show the answer</summary>
+      <div>
+        <p>No coincidence. At any distance \(\qr r\),</p>
+        <p class="math-pending">\[ \qv v_\text{circle}^2 = \frac{G\qm M}{\qr r}, \qquad \qv v_\text{esc}^2 = \frac{2G\qm M}{\qr r}, \]</p>
+        <p class="math-pending">so\[ \frac{\qv v_\text{esc}}{\qv v_\text{circle}} = \sqrt 2 \approx 1.41 . \]</p>
+        <p>In words: on a circular orbit you have exactly half the energy of motion you would
+        need to climb out. Double that energy, which takes \(\sqrt2\) times the speed, and you're
+        free.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="try wide">
+    <p><strong>2.</strong> How far from the Earth's centre must a satellite be to go round once
+    in exactly one turn of the Earth, <span data-check="T_sid_h">23.93</span>&nbsp;hours
+    (<span data-check="T_sid_s">86,164</span>&nbsp;s)? Work it out, then check with the slider.</p>
+    <details>
+      <summary>Show the answer</summary>
+      <div>
+        <p>Turn \(T = 2\pi\sqrt{\qr r^3/G\qm M}\) round to find \(\qr r\):</p>
+        <p class="math-pending">\[ \begin{aligned} \qr r &= \left(\frac{G\qm M\,T^2}{4\pi^2}\right)^{1/3} \\ &= \left(\frac{3.986\times10^{14}\unit{m^3/s^2}\times(86{,}164\unit{s})^2}{4\pi^2}\right)^{1/3} \\ &= \chk{geo_r_m}{4.22\times10^{7}}\unit{m} . \end{aligned} \]</p>
+        <p class="units">Units: \((\mathrm{m^3\,s^{-2}}\times\mathrm{s^2})^{1/3} = \mathrm{m}\). ✓</p>
+        <p>About <span data-check="geo_r_km">42,200</span>&nbsp;km from the centre, or
+        <span data-check="geo_h_km">35,800</span>&nbsp;km above the ground. That's the
+        geostationary orbit, where a satellite over the equator turns with the Earth and seems to
+        hang still in the sky.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<aside class="source column" aria-label="The source">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.5-1.5 1.2V5.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.5 1.5 1.2V5.5z"/></svg>
+  <p><strong>Read the original.</strong> Feynman tells this part of the story in <cite>The Feynman
+  Lectures on Physics</cite>, Volume&nbsp;I, Chapter&nbsp;7, section&nbsp;7-4, with the falling Moon,
+  the two balls, and his geometry for “5&nbsp;miles a second”. It's free to read at
+  <a href="https://www.feynmanlectures.caltech.edu/I_07.html#Ch7-S4" rel="noopener">feynmanlectures.caltech.edu</a>.</p>
+</aside>
+
+<nav class="pager" aria-label="Sections">
+  <span class="prev"><small>← Section 4</small>Cavendish weighs the Earth (soon)</span>
+  <span class="next"><small>Section 6 →</small>Tides (soon)</span>
+</nav>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>Gravity</strong> is an interactive companion to Chapter&nbsp;7, “The Theory of
+  Gravitation”, of <cite>The Feynman Lectures on Physics</cite>, Volume&nbsp;I. It is written in its
+  own words and is not affiliated with Caltech or the Feynman estate; the
+  <a href="https://www.feynmanlectures.caltech.edu/" rel="noopener">Lectures</a> are free to read
+  online. Every number on this page is recalculated by an automated check from the values on the
+  <a href="constants.html">Constants</a> page.</p>
+</footer>
+</body>
+</html>

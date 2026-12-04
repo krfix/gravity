@@ -1,0 +1,11 @@
+{
+  "name": "gravity",
+  "private": true,
+  "description": "Gravity: an interactive companion to Chapter 7 of The Feynman Lectures on Physics. The site itself is plain files in site/; these scripts only check it.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/check_answers.mjs && node tests/physics_test.mjs && node tests/check_site.mjs",
+    "screens": "node tests/screens.mjs && node tests/offline_test.mjs",
+    "serve": "node tests/serve.mjs"
+  }
+}
