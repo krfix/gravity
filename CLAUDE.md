@@ -3,7 +3,7 @@
 Read this first. README.md covers what the project is; TODO.md what is genuinely unfinished;
 DEVELOPMENT_LOG.md what was built, tested and found in each work session; CHANGELOG.md what
 each released version changed (from the first release on). `docs/chapter-7.md` is the careful
-reading of the source chapter (once written). This file covers who the owner is, how we work,
+reading of the source chapter (GRAV #1). This file covers who the owner is, how we work,
 where things are, and the rules to keep. Keep it about this length; finished work moves to
 DEVELOPMENT_LOG.md (and CHANGELOG.md at each release).
 
@@ -59,13 +59,16 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 ## Code map
 | What | Where |
 | --- | --- |
-| The careful reading of Chapter 7: sections, ideas, numbers, figures, what could become a screen | `docs/chapter-7.md` (to be written once the PDF is here) |
-| The source PDF (never committed) | `source/` |
+| The careful reading of Chapter 7: sections, ideas, numbers, figures, slips in the print, since 1963, what could become a screen | `docs/chapter-7.md` |
+| Every number in the chapter, checked | `tools/check_numbers.py` (run: `python3 tools/check_numbers.py`) |
+| The source PDF, Chapter 7 only, 11 pages (never committed) | `source/feynman-ch7.pdf`; the owner's upload. A new session has to ask for it again |
 | Ideas and the plan | TODO.md |
 
 ## Open
-- Waiting for the PDF (owner, GRAV #1). Then: read Chapter 7 carefully, write `docs/chapter-7.md`,
-  propose what to make (web page vs iOS app, with options), mockup first.
+- Chapter 7 read in full and written up (GRAV #1). Next: the owner chooses web page or iOS app,
+  and what to make (`docs/chapter-7.md` › "What could become a screen"); mockup first.
+- Modern additions (dark matter, gravitational waves, …) go apart from Feynman's own story and
+  are never put in his mouth (`docs/chapter-7.md` › Since 1963).
 
 ## Repos and branches
 - `krfix/gravity` (public): this project; `main` is what's tested and accepted.
