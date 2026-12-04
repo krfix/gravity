@@ -9,6 +9,10 @@ Genuinely unfinished work, most important first. Done items move to DEVELOPMENT_
       section 1 can be checked against it before it is published (GRAV #2 wrote it from
       `docs/chapter-7.md`; no quotes, own words).
 
+- [ ] Optional, in Safari on github.com: Settings › Environments › github-pages › add `main`
+      as a deployment branch, and Settings › General › Default branch: `main`. Then the site
+      can publish straight from `main` instead of the first session's branch.
+
 ## Next (after the OK)
 - [ ] Sections 2–4 and 6–9, same pattern: 2 the falling Moon, 3 F = Gm₁m₂/r²,
       4 Cavendish, 6 tides, 7 galaxies, 8 what gravity is, 9 where Newton breaks down.

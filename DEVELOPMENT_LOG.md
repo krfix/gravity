@@ -30,6 +30,11 @@ fixed. Newest first.
   (r₁ + r₂ = 2a, every note's numbers, 8.33 % a month); phone, small phone, desktop, light and
   dark; offline. Fixed from the screenshots: labels touching the ellipse, a readout too wide for
   a phone, r₁ shown as "R₁", and "measured" speeds that were really calculated.
+- Owner: "publish". The run from this branch passed the checks but GitHub refused the publish
+  step: only `claude/sharp-rubin-5123ue` may deploy to `github-pages` (environment rule set
+  up with Pages). Owner chose to merge and to publish from that branch: `main` and
+  `claude/sharp-rubin-5123ue` fast-forwarded to this branch, Website run started from the
+  old branch.
 
 ## GRAV #1 · 04/12/26 · Setup, Chapter 7
 - Owner: make something (web page or iOS app) from Feynman's Lectures, Vol. I, Chapter 7, The

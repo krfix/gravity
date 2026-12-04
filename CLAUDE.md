@@ -93,8 +93,11 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
   owner reviews both together before the other seven (TODO.md).
 - Published on GitHub Pages at the owner's request (GRAV #1): https://krfix.github.io/gravity/,
   Republish only when the owner asks; run `npm run screens` first. `main` created by the first
-  merge (GRAV #1); GitHub's default branch is still `claude/sharp-rubin-5123ue`, and Pages may
-  allow publishing only from that one until the owner changes it in Settings.
+  merge (GRAV #1); GitHub's default branch is still `claude/sharp-rubin-5123ue`, and Pages
+  publishes **only from that branch** (GRAV #2: a run from a session branch was refused). To
+  publish: merge into `main`, fast-forward `claude/sharp-rubin-5123ue` to it (owner's OK,
+  GRAV #2), run Website on that branch. Tidier: the owner adds `main` under Settings ›
+  Environments › github-pages and makes it the default branch (TODO.md).
 - Modern additions (dark matter, gravitational waves, …) go apart from Feynman's own story and
   are never put in his mouth (`docs/chapter-7.md` › Since 1963).
 
