@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Gravity's mark: a planet on an ellipse around the body at its focus, in chalk on slate. -->
+  <!-- Gravity's mark: a planet on its ellipse with the Sun at one focus (Kepler's first law), in chalk on slate.
+       Ellipse: a = 196, e = 0.6, tilted 24°; Sun at the focus, planet on the path (tools/make_icons.mjs draws the PNGs). -->
   <rect width="512" height="512" rx="112" fill="#192124"/>
-  <ellipse cx="256" cy="256" rx="196" ry="128" fill="none" stroke="#ece8df" stroke-width="16" transform="rotate(-24 256 256)"/>
-  <circle cx="120.4" cy="316.4" r="34" fill="#ece8df"/>
-  <circle cx="406.5" cy="141.1" r="24" fill="#7aa9ff"/>
+  <ellipse cx="256" cy="256" rx="196" ry="156.8" fill="none" stroke="#ece8df" stroke-width="16" transform="rotate(-24 256 256)"/>
+  <circle cx="148.6" cy="303.8" r="50" fill="#f4c35a" opacity="0.18"/>
+  <circle cx="148.6" cy="303.8" r="34" fill="#f4c35a"/>
+  <circle cx="352.2" cy="102.9" r="34" fill="#192124"/>
+  <circle cx="352.2" cy="102.9" r="24" fill="#7aa9ff"/>
 </svg>

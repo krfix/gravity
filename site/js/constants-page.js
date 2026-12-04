@@ -56,6 +56,30 @@
       tr.append(q, v, s);
       body.append(tr);
     }
+
+    // The planets: distance and eccentricity from JPL, periods from NASA (sources under the table).
+    const planets = document.querySelector('[data-role="planets"]');
+    if (planets) {
+      planets.textContent = "";
+      for (const p of window.GRAV_CONSTANTS.planets) {
+        const tr = document.createElement("tr");
+        for (const [text, cls] of [[p.name, ""], [String(p.a), "v"], [String(p.e), "v"], [Grav.grouped(p.T, decimals(p.T)), "v"]]) {
+          const td = document.createElement("td");
+          td.textContent = text;
+          if (cls) td.className = cls;
+          tr.append(td);
+        }
+        planets.append(tr);
+      }
+      const src = window.GRAV_CONSTANTS.planetSources;
+      const line = document.querySelector('[data-role="planet-sources"]');
+      line.append("Distances and eccentricities: ");
+      for (const [k, sep] of [["elements", "; years (once round relative to the stars): "], ["periods", "."]]) {
+        const a = document.createElement("a");
+        a.href = src[k].link; a.rel = "noopener"; a.textContent = src[k].source;
+        line.append(a, sep);
+      }
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

@@ -61,5 +61,29 @@
   /** Period of an orbit with semi-major axis a (Kepler's third law, Newton's form): T = 2π √(a³/GM). */
   function period(GM, a) { return 2 * Math.PI * Math.sqrt(a * a * a / GM); }
 
-  root.GravPhysics = Object.freeze({ gravity, makeBody, step, energy, circularSpeed, escapeSpeed, period });
+  /**
+   * A body on an ellipse of semi-major axis a and eccentricity e around a mass at the origin,
+   * starting at its nearest point, on the left (−x), moving anticlockwise (when y points up).
+   * At the nearest point the speed is v² = GM(1+e)/(a(1−e)) (energy and the ellipse's geometry).
+   */
+  function atNearest(GM, a, e) {
+    const rn = a * (1 - e);
+    return makeBody(GM, -rn, 0, 0, -Math.sqrt(GM * (1 + e) / rn));
+  }
+
+  /**
+   * Moves the body n steps of dt and returns the area swept by the line from the origin to it:
+   * the sum of the thin triangles (origin, before, after), each ½|r × r′|.
+   */
+  function sweep(b, dt, n) {
+    let area = 0;
+    for (let i = 0; i < n; i++) {
+      const x0 = b.x, y0 = b.y;
+      step(b, dt);
+      area += 0.5 * (x0 * b.y - b.x * y0);
+    }
+    return area;
+  }
+
+  root.GravPhysics = Object.freeze({ gravity, makeBody, step, energy, circularSpeed, escapeSpeed, period, atNearest, sweep });
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kepler's laws: three rules for the planets · Gravity</title>
+<meta name="description" content="How Tycho Brahe's measurements led Kepler to three simple rules for the planets: ellipses, equal areas in equal times, and the length of a planet's year. Section 1 of an interactive companion to Feynman's chapter on gravitation.">
+<meta name="theme-color" content="#faf7f0">
+<meta name="grav-sw" content="sw.js">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("grav-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="js/constants.js"></script>
+<script defer src="js/physics.js"></script>
+<script defer src="js/site.js"></script>
+<script defer src="js/ellipse-lab.js"></script>
+<script defer src="js/areas-lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Gravity: contents">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="10.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-24 16 16)"/><circle cx="8.87" cy="19.17" r="2.8" fill="currentColor"/><circle cx="22.38" cy="5.84" r="2.7" fill="var(--bg)"/><circle cx="22.38" cy="5.84" r="1.9" fill="currentColor"/></svg>
+    Gravity
+  </a>
+  <nav class="header-links" aria-label="Site">
+    <a href="index.html">Contents</a>
+    <a href="constants.html" class="hide-small">Constants</a>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch light or dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ opening -->
+<section class="hero">
+  <p class="kicker">Section 1 of 9 · Kepler's laws</p>
+  <h1>Three rules for the planets</h1>
+  <p class="lead">Look up on a clear night, week after week, and the stars keep their places.
+  A few bright points don't. They drift slowly across the patterns of the stars, speed up, slow
+  down, and now and then even turn back for a while. The Greeks called them <em>planētai</em>,
+  the wanderers.</p>
+  <p class="lead">For two thousand years people argued about how they move. The argument was
+  settled not by a cleverer idea but by better measurements, and what came out of them was
+  three short rules. They are the first step on the road to Newton's law of gravitation.</p>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="step" id="tycho">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">1</span>
+    <h2>Measure, don't argue</h2>
+  </div>
+  <div class="column">
+    <p>By the middle of the sixteenth century there were two pictures of the sky. In the old
+    one, the Earth stands still at the centre and everything turns around it. In the other, put
+    forward again by Copernicus in 1543, the planets, the Earth among them, go around the Sun.
+    Both could be made to fit the sky roughly, and the debate went round in circles.</p>
+    <p>The Danish nobleman Tycho Brahe had a different idea: stop arguing, and find out exactly
+    where the planets are. On the island of Hven, between Denmark and Sweden, he built an
+    observatory and spent some twenty years, from 1576 to 1597, measuring the positions of the
+    planets night after night, with giant instruments and no telescope (it hadn't been invented
+    yet), more carefully than anyone before him: to within a minute or two of arc, a small
+    fraction of the width of the Moon.</p>
+    <p>Tycho died in 1601 and his tables passed to his assistant, Johannes Kepler, a
+    mathematician who believed the Sun was at the centre. Kepler spent years trying to fit the
+    measurements of Mars with circles. His best circle missed by about eight minutes of arc, a
+    quarter of the Moon's width. Most astronomers would have shrugged; Kepler trusted Tycho's
+    numbers more than his circles, threw the circles away, and started again. Out of the
+    numbers came three rules, simple enough to say in a sentence each. They describe the motion
+    of every planet.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="step" id="ellipse">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">2</span>
+    <h2>The first rule: an ellipse, with the Sun at a focus</h2>
+  </div>
+  <div class="column">
+    <p>A planet's path is not a circle. It is an <strong>ellipse</strong>, and the Sun is not at
+    its centre but at one of two special points inside it, called the <em>foci</em> (one
+    <em>focus</em>, two <em>foci</em>).</p>
+    <p>An ellipse is not just any oval. Here is the exact recipe, and you can follow it with a
+    piece of card. Push two pins into it, put a loop of string around them, pull the string
+    tight with a pencil and go all the way round. The pins are the foci. Wherever the pencil is,
+    its distance to one pin plus its distance to the other is the same, because the string
+    doesn't stretch.</p>
+  </div>
+
+  <figure class="wide fig" aria-labelledby="fig1-cap">
+    <svg viewBox="0 0 520 336" role="img" aria-label="An ellipse with the Sun at one focus and an empty second focus. From a point on the ellipse, a line of length r one goes to the Sun and a line of length r two to the other focus. Below, the long axis of the ellipse is marked 2a.">
+      <ellipse cx="260" cy="150" rx="205" ry="135.6" class="line"/>
+      <line x1="55" y1="150" x2="465" y2="150" class="faint dash"/>
+      <line x1="330.1" y1="22.6" x2="106.25" y2="150" class="line dist w2"/>
+      <line x1="330.1" y1="22.6" x2="413.75" y2="150" class="line dist w2"/>
+      <text x="196" y="72" class="t-math dist-f">r<tspan font-size="17" dy="5">1</tspan></text>
+      <text x="382" y="80" class="t-math dist-f">r<tspan font-size="17" dy="5">2</tspan></text>
+      <g class="sun"><circle cx="106.25" cy="150" r="11"/><path d="M106.25 132v-6M106.25 168v6M88.25 150h-6M124.25 150h6M93.5 137.3l-4.2-4.2M119 162.7l4.2 4.2M93.5 162.7l-4.2 4.2M119 137.3l4.2-4.2"/></g>
+      <circle cx="413.75" cy="150" r="4.5" class="hollow"/>
+      <circle cx="330.1" cy="22.6" r="8" class="dot"/>
+      <text x="130" y="192" class="t">the Sun,</text>
+      <text x="130" y="214" class="t">a focus</text>
+      <text x="400" y="182" class="t" text-anchor="end">the other</text>
+      <text x="400" y="204" class="t" text-anchor="end">focus</text>
+      <text x="346" y="20" class="t">planet</text>
+      <line x1="55" y1="304" x2="234" y2="304" class="dist"/><line x1="286" y1="304" x2="465" y2="304" class="dist"/>
+      <line x1="55" y1="296" x2="55" y2="312" class="dist"/><line x1="465" y1="296" x2="465" y2="312" class="dist"/>
+      <text x="260" y="311" class="t-math dist-f" text-anchor="middle">2a</text>
+    </svg>
+    <figcaption id="fig1-cap">Wherever the planet is on its ellipse, its distances to the two foci
+    add up to the same length, the ellipse's full length 2<i>a</i>. Nothing sits at the second
+    focus: it is just a point the shape is built around.</figcaption>
+  </figure>
+
+  <div class="column">
+    <p>In symbols, with \(\qr{r_1}\) and \(\qr{r_2}\) the distances from the planet to the two foci,</p>
+    <p class="math-pending">\[ \qr{r_1} + \qr{r_2} = 2\qr a , \]</p>
+    <p>where \(2\qr a\) is the ellipse's full length (and also the length of the string's
+    run from one pin to the pencil and on to the other pin). Half of it, \(\qr a\), is called the <em>semi-major axis</em>. It is
+    halfway between the planet's nearest and farthest distances from the Sun, and it is the
+    number astronomers quote as "the distance" of a planet. Push the pins together and the ellipse becomes a circle. Pull them apart and it
+    gets longer and thinner. How far apart they are, as a share of the whole length, is called
+    the <em>eccentricity</em>, \(e\): 0 for a circle, close to 1 for a long thin ellipse. Try
+    it.</p>
+  </div>
+
+  <div class="lab wide" data-lab="ellipse">
+    <div class="stage" style="aspect-ratio: 1 / 0.7">
+      <canvas role="img" aria-label="Two pins and a loop of string. A pencil holding the string tight goes round and draws an ellipse. The lengths of the two pieces of string are given below the picture."></canvas>
+    </div>
+    <div class="controls">
+      <div>
+        <label class="control-label" for="ellipse-e">How far apart the pins are <output data-role="e-out" for="ellipse-e">e = 0.60</output></label>
+        <input id="ellipse-e" type="range" min="0" max="0.97" step="0.001" value="0.6" data-role="e" style="--track-color: var(--dist)">
+      </div>
+      <div class="chips even" role="group" aria-label="Real orbits">
+        <button class="chip" type="button" data-orbit="circle">Circle</button>
+        <button class="chip" type="button" data-orbit="Earth">Earth</button>
+        <button class="chip" type="button" data-orbit="Mars">Mars</button>
+        <button class="chip" type="button" data-orbit="Mercury">Mercury</button>
+        <button class="chip" type="button" data-orbit="Halley">Halley's comet</button>
+      </div>
+      <dl class="readouts">
+        <div class="readout"><dt class="symbol">r₁</dt><dd data-out="r1" class="q-dist">—</dd></div>
+        <div class="readout"><dt class="symbol">r₂</dt><dd data-out="r2" class="q-dist">—</dd></div>
+        <div class="readout"><dt class="symbol">r₁ + r₂</dt><dd data-out="sum">—</dd></div>
+      </dl>
+      <p class="result" data-role="note" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="column">
+    <p>The lengths are given as shares of \(\qr a\), so \(\qr{r_1} + \qr{r_2}\) is always 2.
+    Notice how round the real planets are. Earth's orbit, drawn on this card, would look
+    like a perfect circle; the only sign that it isn't is that the Sun sits a little off
+    centre. Even Mars, the most stretched of the planets Tycho could watch apart from little
+    Mercury, is round to the eye. That is why the ellipse was so hard to find, and why it
+    took measurements as good as Tycho's to see it at all.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="step" id="areas">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">3</span>
+    <h2>The second rule: equal areas in equal times</h2>
+  </div>
+  <div class="column">
+    <p>The first rule says where a planet goes. The second says how fast. A planet doesn't go
+    round at a steady speed: it hurries when it is near the Sun and dawdles when it is far
+    away. Kepler found the exact rule hidden in that.</p>
+    <p>Draw a line from the Sun to the planet (astronomers call it the <em>radius vector</em>).
+    As the planet moves, the line sweeps across the inside of the ellipse like the hand of a
+    clock, painting out an area. Kepler's rule: <strong>in equal times, the line sweeps out
+    equal areas.</strong> Near the Sun the line is short, so the planet must move a long way to
+    paint the same area; far from the Sun the line is long, and a short step is enough.</p>
+  </div>
+
+  <div class="lab wide" data-lab="areas">
+    <div class="stage" style="aspect-ratio: 1 / 0.72">
+      <canvas role="img" aria-label="A planet going round an ellipse with the Sun at one focus. Each month, the line from the Sun to the planet paints a wedge. Near the Sun the wedges are short and wide, far away long and thin, and they all have the same area. The numbers are given below the picture."></canvas>
+      <span class="stage-tag" data-role="tag" aria-hidden="true"></span>
+    </div>
+    <div class="controls">
+      <div>
+        <label class="control-label" for="areas-e">How stretched the orbit is <output data-role="e-out" for="areas-e">e = 0.50</output></label>
+        <input id="areas-e" type="range" min="0" max="0.9" step="0.001" value="0.5" data-role="e" style="--track-color: var(--area)">
+      </div>
+      <div class="chips even" role="group" aria-label="Real orbits">
+        <button class="chip" type="button" data-orbit="Earth">Earth</button>
+        <button class="chip" type="button" data-orbit="Mars">Mars</button>
+        <button class="chip" type="button" data-orbit="Mercury">Mercury</button>
+        <button class="chip" type="button" data-orbit="comet">A comet</button>
+      </div>
+      <dl class="readouts" style="--min: 8rem">
+        <div class="readout"><dt>Last month's wedge</dt><dd data-out="area" class="q-area">—</dd></div>
+        <div class="readout"><dt>Speed</dt><dd data-out="speed" class="q-vel">—</dd></div>
+      </dl>
+      <p class="result" data-role="note" aria-live="polite"></p>
+      <div class="legend" aria-hidden="true">
+        <span class="q-area"><i></i>area swept in a month</span>
+        <span class="q-vel"><i></i>velocity</span>
+        <span class="q-force"><i></i>pull of the Sun</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="column">
+    <p>The year is cut into twelve equal "months", and each month's wedge gets its own shade.
+    However stretched you make the orbit, the twelve wedges have the same area: each is one
+    twelfth, <span data-check="month_pct">8.33</span>&nbsp;percent, of the whole ellipse, as the readout shows. The speed is
+    given as a multiple of the slowest speed, at the far end of the orbit.</p>
+    <p class="aside">This planet is moved by nothing but a pull towards the Sun, weakening with
+    distance as Newton's law says (the same calculation as the cannon in Section 5). Kepler's
+    second rule isn't put in by hand: it comes out by itself. Why it must is part of the story
+    of Section 2.</p>
+  </div>
+
+  <div class="worked wide" id="problem-earth">
+    <span class="label">Worked problem</span>
+    <h3>How much faster does the Earth move in January than in July?</h3>
+    <dl class="given">
+      <dt>Earth's distance</dt><dd class="math-pending">\(\qr a = \chk{earth_a_km}{1.496\times10^{8}}\unit{km}\) (the semi-major axis)</dd>
+      <dt>Eccentricity</dt><dd class="math-pending">\(e = \chk{earth_e}{0.0167}\)</dd>
+    </dl>
+    <ol>
+      <li>The Earth is nearest the Sun in early January and farthest in early July. On the long
+      axis of the ellipse, the Sun is a distance \(e\qr a\) from the centre, so
+      <p class="math-pending">\[ \begin{aligned} \qr{r_\text{near}} &= \qr a(1-e) = \chk{earth_near}{1.471\times10^{8}}\unit{km}, \\ \qr{r_\text{far}} &= \qr a(1+e) = \chk{earth_far}{1.521\times10^{8}}\unit{km}. \end{aligned} \]</p></li>
+      <li>Take a short time \(t\), say one day, at each end. At the nearest and farthest points the
+      Earth moves exactly at right angles to the line from the Sun, so the wedge it sweeps is
+      very nearly a thin triangle: its height is the line \(\qr r\), its base the distance
+      travelled, \(\qv v t\). Its area is
+      <p class="math-pending">\[ \qA{A} = \tfrac12 \times \qr r \times \qv v t . \]</p></li>
+      <li>Equal times, so equal areas:
+      <p class="math-pending">\[ \tfrac12\,\qr{r_\text{near}}\,\qv{v_\text{near}}\,t = \tfrac12\,\qr{r_\text{far}}\,\qv{v_\text{far}}\,t , \]</p>
+      <p class="math-pending">so\[ \frac{\qv{v_\text{near}}}{\qv{v_\text{far}}} = \frac{\qr{r_\text{far}}}{\qr{r_\text{near}}} . \]</p>
+      The speeds are in the opposite ratio to the distances.</li>
+      <li>Put in the numbers:
+      <p class="math-pending">\[ \frac{\qv{v_\text{near}}}{\qv{v_\text{far}}} = \frac{1.521\times10^{8}\unit{km}}{1.471\times10^{8}\unit{km}} = \chk{earth_ratio}{1.034} . \]</p>
+      <p class="units">Units: \(\mathrm{km} \div \mathrm{km}\): none. ✓ A pure number, as a ratio of two speeds should be.</p></li>
+    </ol>
+    <div class="answer">
+      <p><strong>About <span data-check="earth_pct">3.4</span>&nbsp;percent faster.</strong> Worked
+      out in full with Newton's law (Section 2), the speeds are about
+      <span data-check="earth_v_near">30.3</span>&nbsp;km/s in January
+      and <span data-check="earth_v_far">29.3</span>&nbsp;km/s in July, and
+      30.3&nbsp;÷&nbsp;29.3 is indeed <span data-check="earth_ratio_v">1.03</span>.</p>
+    </div>
+  </div>
+
+  <div class="column">
+    <p class="aside">It shows on the calendar. The Earth spends less time in the half of its orbit
+    near the Sun, so in the north the stretch from the start of autumn to the start of spring
+    is about a week shorter than the stretch from spring to autumn.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="step" id="third">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">4</span>
+    <h2>The third rule: the farther, the slower</h2>
+  </div>
+  <div class="column">
+    <p>The first two rules are about one planet at a time. The third, which Kepler found ten
+    years later, in 1619, is of a different kind: it compares the planets with each other.</p>
+    <p>A planet farther out has farther to go round, and it also moves more slowly, so its year
+    is longer on both counts. Kepler searched for the exact link between a planet's distance
+    and its year. Here it is, with distances measured in <em>astronomical units</em>
+    (1&nbsp;AU is about the Earth's distance from the Sun) and times in Earth years:</p>
+  </div>
+
+  <div class="table-wrap wide">
+    <table class="planets">
+      <caption>The six planets known to Kepler</caption>
+      <thead>
+        <tr><th scope="col">Planet</th><th scope="col">Distance <span class="math-pending">\(\qr a\)</span> (AU)</th><th scope="col">Year <span class="math-pending">\(T\)</span> (years)</th><th scope="col"><span class="math-pending">\(\qr a^3\)</span></th><th scope="col"><span class="math-pending">\(T^2\)</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Mercury</th><td><span data-check="k3_a_mercury">0.387</span></td><td><span data-check="k3_T_mercury">0.241</span></td><td><span data-check="k3_a3_mercury">0.0580</span></td><td><span data-check="k3_T2_mercury">0.0580</span></td></tr>
+        <tr><th scope="row">Venus</th><td><span data-check="k3_a_venus">0.723</span></td><td><span data-check="k3_T_venus">0.615</span></td><td><span data-check="k3_a3_venus">0.378</span></td><td><span data-check="k3_T2_venus">0.378</span></td></tr>
+        <tr><th scope="row">Earth</th><td><span data-check="k3_a_earth">1.00</span></td><td><span data-check="k3_T_earth">1.00</span></td><td><span data-check="k3_a3_earth">1.00</span></td><td><span data-check="k3_T2_earth">1.00</span></td></tr>
+        <tr><th scope="row">Mars</th><td><span data-check="k3_a_mars">1.52</span></td><td><span data-check="k3_T_mars">1.88</span></td><td><span data-check="k3_a3_mars">3.54</span></td><td><span data-check="k3_T2_mars">3.54</span></td></tr>
+        <tr><th scope="row">Jupiter</th><td><span data-check="k3_a_jupiter">5.20</span></td><td><span data-check="k3_T_jupiter">11.9</span></td><td><span data-check="k3_a3_jupiter">141</span></td><td><span data-check="k3_T2_jupiter">141</span></td></tr>
+        <tr><th scope="row">Saturn</th><td><span data-check="k3_a_saturn">9.54</span></td><td><span data-check="k3_T_saturn">29.5</span></td><td><span data-check="k3_a3_saturn">867</span></td><td><span data-check="k3_T2_saturn">868</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="column">
+    <p>Look at the last two columns. Cube each distance, square each year, and you get the same
+    number, from little Mercury out to Saturn, whose distance is twenty-five times Mercury's.
+    That is the third rule:</p>
+    <p class="math-pending">\[ T^2 \propto \qr a^3 , \]</p>
+    <p>"the square of the year is proportional to the cube of the distance". Put another way, the
+    year grows as the \(3/2\) power of the distance. In years and astronomical units the two
+    sides are simply equal, \(T^2 = \qr a^3\), because for the Earth both are 1.</p>
+  </div>
+
+  <div class="worked wide" id="problem-mars">
+    <span class="label">Worked problem</span>
+    <h3>How long is a year on Mars?</h3>
+    <dl class="given">
+      <dt>Mars's distance</dt><dd class="math-pending">\(\qr a = \chk{mars_a}{1.524}\unit{AU}\)</dd>
+      <dt>Earth's year</dt><dd class="math-pending">\(\chk{year_days}{365.26}\) days</dd>
+    </dl>
+    <ol>
+      <li>The rule \(T^2 = \qr a^3\) holds with \(T\) in years and \(\qr a\) in astronomical units,
+      because the Earth (1 year, 1&nbsp;AU) fits it. So first cube the distance:
+      <p class="math-pending">\[ \qr a^3 = 1.524^3 = \chk{mars_a3}{3.54} . \]</p></li>
+      <li>That is \(T^2\). Take the square root:
+      <p class="math-pending">\[ T = \sqrt{3.54} = \chk{mars_T_y}{1.88}\ \text{years}. \]</p></li>
+      <li>In days:
+      <p class="math-pending">\[ T = 1.88 \times 365.26\ \text{days} \approx \chk{mars_T_d}{687}\ \text{days}. \]</p>
+      <p class="units">Units: in this form of the rule, \(\mathrm{years}^2\) go with \(\mathrm{AU}^3\);
+      the answer comes out in years, and years times days per year gives days. ✓</p></li>
+    </ol>
+    <div class="answer">
+      <p><strong>About 687 days</strong>, a little under two Earth years. Astronomers measure
+      <span data-check="mars_T_meas">687.0</span>&nbsp;days.</p>
+    </div>
+  </div>
+
+  <div class="column">
+    <h3>What Kepler didn't know</h3>
+    <p>Three rules, and they fit every planet. But Kepler couldn't say <em>why</em> the paths are
+    ellipses, why the areas come out equal, or why the year goes as the 3/2 power of the
+    distance. The rules describe the motion; they don't explain it. The explanation needed two
+    more ideas, Galileo's and Newton's, and it turned all three rules into one. That is
+    Section 2. (Section 5, which you may have read already, works the third rule out for
+    satellites around the Earth: there, \(T = 2\pi\sqrt{\qr r^3/G\qm M}\).)</p>
+  </div>
+</section>
+
+<!-- ============================================================ try it -->
+<section class="step" id="try">
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">?</span>
+    <h2>Try it yourself</h2>
+  </div>
+
+  <div class="try wide">
+    <p><strong>1.</strong> Jupiter is <span data-check="jup_a">5.20</span>&nbsp;AU from the Sun.
+    How many Earth years does it take to go round once?</p>
+    <details>
+      <summary>Show the answer</summary>
+      <div>
+        <p>By the third rule, \(T^2 = \qr a^3\):</p>
+        <p class="math-pending">\[ T = \sqrt{5.20^3} = \sqrt{\chk{jup_a3}{141}} = \chk{jup_T}{11.9}\ \text{years}. \]</p>
+        <p>About twelve years, which is why Jupiter moves on by roughly one constellation of the
+        zodiac each year. The measured value is <span data-check="jup_T_meas">11.86</span>&nbsp;years.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="try wide">
+    <p><strong>2.</strong> Halley's comet passed closest to the Sun in 1910 and again in 1986, and
+    at its closest it is only <span data-check="halley_q">0.59</span>&nbsp;AU from the Sun. How far
+    out does it go?</p>
+    <details>
+      <summary>Show the answer</summary>
+      <div>
+        <p>Its year is \(1986 - 1910 = 76\) years. The third rule gives its average distance:</p>
+        <p class="math-pending">\[ \qr a = T^{2/3} = 76^{2/3} = \chk{halley_a}{17.9}\unit{AU}. \]</p>
+        <p>The nearest and farthest points are the two ends of the ellipse's long axis, so
+        together they add up to its full length, \(2\qr a = \chk{halley_2a}{35.9}\unit{AU}\):</p>
+        <p class="math-pending">\[ \qr{r_\text{far}} = 2\qr a - \qr{r_\text{near}} = 35.9 - 0.59 = \chk{halley_far}{35.3}\unit{AU}. \]</p>
+        <p>About 35&nbsp;AU: beyond Neptune, the farthest planet, at
+        <span data-check="neptune_a">30.1</span>&nbsp;AU. The comet spends most of its 76 years out
+        there, crawling, and rushes past the Sun in a few months (the second rule). It will be
+        back in 2061.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="try wide">
+    <p><strong>3.</strong> Mercury's orbit is the most stretched of the planets:
+    \(e = \chk{merc_e}{0.206}\). How many times faster does it move at its nearest point than at
+    its farthest?</p>
+    <details>
+      <summary>Show the answer</summary>
+      <div>
+        <p>As in the worked problem about the Earth, the speeds are in the opposite ratio to the
+        distances:</p>
+        <p class="math-pending">\[ \frac{\qv{v_\text{near}}}{\qv{v_\text{far}}} = \frac{\qr a(1+e)}{\qr a(1-e)} = \frac{\chk{merc_1pe}{1.206}}{\chk{merc_1me}{0.794}} = \chk{merc_ratio}{1.52} . \]</p>
+        <p>One and a half times as fast. Set the equal-areas picture to Mercury and watch the
+        speed readout.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<aside class="source column" aria-label="The source">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5c-.8 0-1.5.5-1.5 1.2V5.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5.5 1.5 1.2V5.5z"/></svg>
+  <p><strong>Read the original.</strong> Feynman tells this part of the story in <cite>The Feynman
+  Lectures on Physics</cite>, Volume&nbsp;I, Chapter&nbsp;7, sections&nbsp;7-1 and&nbsp;7-2: Tycho's
+  new idea, the pins and string, and the three laws. It's free to read at
+  <a href="https://www.feynmanlectures.caltech.edu/I_07.html#Ch7-S1" rel="noopener">feynmanlectures.caltech.edu</a>.</p>
+</aside>
+
+<nav class="pager" aria-label="Sections">
+  <a class="prev" href="index.html"><small>← Contents</small>All sections</a>
+  <span class="next"><small>Section 2 →</small>The falling Moon (soon)</span>
+</nav>
+
+</main>
+
+<footer class="site-footer">
+  <p><strong>Gravity</strong> is an interactive companion to Chapter&nbsp;7, “The Theory of
+  Gravitation”, of <cite>The Feynman Lectures on Physics</cite>, Volume&nbsp;I. It is written in its
+  own words and is not affiliated with Caltech or the Feynman estate; the
+  <a href="https://www.feynmanlectures.caltech.edu/" rel="noopener">Lectures</a> are free to read
+  online. Every number on this page is recalculated by an automated check from the values on the
+  <a href="constants.html">Constants</a> page.</p>
+</footer>
+</body>
+</html>

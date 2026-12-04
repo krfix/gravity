@@ -89,7 +89,23 @@ function fly(v, laps) {
   }
 }
 
-// 4. The simplest method (Euler) is not good enough: the same test catches it spiralling out.
+// 4. Kepler's second law, from the pull of gravity alone, as the equal-areas picture runs it
+//    (section 1): twelve equal times sweep twelve equal areas, and after twelve the planet is back
+//    where it started, so the year is 2π√(a³/GM) (the third law) for every shape of orbit.
+{
+  const GMs = 4 * Math.PI ** 2, MONTHS = 12, STEPS = 8000, dt = 1 / (MONTHS * STEPS);
+  for (const e of [0, 0.0167, 0.2056, 0.5, 0.9]) {
+    const b = P.atNearest(GMs, 1, e);
+    const ellipse = Math.PI * Math.sqrt(1 - e * e);
+    const shares = Array.from({ length: MONTHS }, () => P.sweep(b, dt, STEPS) / ellipse);
+    const worst = Math.max(...shares.map((x) => Math.abs(x * MONTHS - 1)));
+    check(`equal areas in equal times (e = ${e})`, worst < 1e-4, `a month's area is off by up to ${(worst * 100).toFixed(4)} %`);
+    const miss = Math.hypot(b.x + (1 - e), b.y);
+    check(`back at the start after one year (e = ${e})`, miss < 1e-3, `missed by ${miss.toExponential(2)} AU`);
+  }
+}
+
+// 5. The simplest method (Euler) is not good enough: the same test catches it spiralling out.
 {
   const v = P.circularSpeed(GM, r0);
   const b = { x: 0, y: r0, vx: v, vy: 0 };

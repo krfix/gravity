@@ -20,7 +20,7 @@ await page.evaluate(() => navigator.serviceWorker.ready);
 await page.reload({ waitUntil: "networkidle" });
 await ctx.setOffline(true);
 const failures = [];
-for (const p of ["", "orbits.html", "constants.html"]) {
+for (const p of ["", "kepler.html", "orbits.html", "constants.html"]) {
   const errors = [];
   page.removeAllListeners("pageerror");
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -34,6 +34,7 @@ for (const p of ["", "orbits.html", "constants.html"]) {
   }));
   if (!ok.title || ok.errors || errors.length) failures.push(`${p || "index"} offline: ${JSON.stringify(ok)} ${errors.join(" ")}`);
   if (p === "orbits.html" && (ok.katex < 50 || ok.labs !== 2)) failures.push(`orbits offline: ${JSON.stringify(ok)}`);
+  if (p === "kepler.html" && (ok.katex < 40 || ok.labs !== 2)) failures.push(`kepler offline: ${JSON.stringify(ok)}`);
   console.log(`offline ${p || "index.html"}: ${ok.title} · ${ok.katex} formulas · ${ok.labs} simulations`);
 }
 await browser.close();

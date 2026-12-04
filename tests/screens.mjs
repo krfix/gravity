@@ -92,6 +92,17 @@ for (const setup of SETUPS) {
       await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
 
       if (file === "orbits.html" && scheme === "light" && setup.name === "phone") await labChecks(page, where);
+      if (file === "kepler.html" && scheme === "light" && setup.name === "phone") await keplerChecks(page, where);
+      if (file === "kepler.html") {
+        await page.locator('[data-lab="ellipse"] [data-orbit="Mars"]').click();
+        await page.locator('[data-lab="ellipse"]').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(3000);
+        await page.locator('[data-lab="ellipse"]').screenshot({ path: path.join(OUT, `ellipse-${setup.name}-${scheme}.png`) });
+        await page.locator('[data-lab="areas"] [data-orbit="comet"]').click();
+        await page.locator('[data-lab="areas"]').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(9000);
+        await page.locator('[data-lab="areas"]').screenshot({ path: path.join(OUT, `areas-${setup.name}-${scheme}.png`) });
+      }
       if (file === "orbits.html") {
         // Fire a shot the reader's way (tap a chip) and let it fly, for the screenshot.
         await page.locator('[data-role="preset"][data-speed="9.5"]').scrollIntoViewIfNeeded();
@@ -107,6 +118,34 @@ for (const setup of SETUPS) {
       await page.close();
     }
     await ctx.close();
+  }
+}
+
+/** Section 1's two pictures must agree with the geometry and with Kepler's second law. */
+async function keplerChecks(page, where) {
+  const has = (text, x, n) => text.includes(sig(x, n));
+  // Two pins and a string: r₁ + r₂ = 2a wherever the pencil is; each real orbit's sentence.
+  for (const [name, want] of Object.entries(LIVE.ellipse)) {
+    await page.evaluate((n) => GravLabs.ellipse.set(n), name);
+    for (const E of [0, 1, 2.5, 4]) {
+      const got = await page.evaluate((x) => GravLabs.ellipse.at(x), E);
+      const r1 = 1 + want.e * Math.cos(E), r2 = 1 - want.e * Math.cos(E);
+      if (got.r1 !== `${r1.toFixed(2)} a` || got.r2 !== `${r2.toFixed(2)} a` || got.sum !== "2.00 a")
+        fail(`${where}: string at ${name}, E = ${E}: ${got.r1}, ${got.r2}, ${got.sum}; should be ${r1.toFixed(2)}, ${r2.toFixed(2)}, 2.00`);
+      if (!has(got.note, want.e, 3)) fail(`${where}: ${name}'s note doesn't give e = ${sig(want.e, 3)}: "${got.note}"`);
+      if (want.offMkm && !has(got.note, want.offMkm, 3)) fail(`${where}: ${name}'s note should say ${sig(want.offMkm, 3)} million km: "${got.note}"`);
+      if (want.nearMkm && !(has(got.note, want.nearMkm, 3) && has(got.note, want.farMkm, 3))) fail(`${where}: Mercury's note: "${got.note}"`);
+      if (want.ratio && !has(got.note, want.ratio, 2)) fail(`${where}: Halley's note should say ${sig(want.ratio, 2)} times: "${got.note}"`);
+    }
+  }
+  // Equal areas: one lap of each preset; every month 1/12 of the ellipse, and back at the start.
+  for (const [name, e] of Object.entries(LIVE.areas)) {
+    const got = await page.evaluate((n) => { GravLabs.areas.set(n); return GravLabs.areas.lap(); }, name);
+    const worst = Math.max(...got.shares.map((x) => Math.abs(x * 12 - 1)));
+    if (got.shares.length !== 12 || worst > 1e-3) fail(`${where}: equal areas at ${name}: ${got.shares.length} months, off by up to ${(worst * 100).toFixed(3)} %`);
+    if (got.back > 1e-3) fail(`${where}: equal areas at ${name}: not back at the start after a year (${got.back})`);
+    if (got.area !== "8.33% of all") fail(`${where}: equal areas at ${name} shows "${got.area}"`);
+    if (!has(got.note, (1 + e) / (1 - e), 3)) fail(`${where}: equal areas note for ${name}: "${got.note}", ratio should be ${sig((1 + e) / (1 - e), 3)}`);
   }
 }
 

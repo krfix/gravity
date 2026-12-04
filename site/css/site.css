@@ -446,6 +446,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2.5px solid v
 }
 .readout { background: var(--bg-sunk); border-radius: 12px; padding: 0.55rem 0.65rem; min-width: 0; }
 .readout dt { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.readout dt.symbol { text-transform: none; font-size: 13px; letter-spacing: 0.02em; font-style: italic; }
 .readout dd { margin: 0.15rem 0 0; font-size: clamp(14.5px, 4vw, 17px); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .result {
   font: 500 15.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -545,6 +546,17 @@ table.constants .note { display: block; color: var(--muted); font-size: 0.92em; 
   table.constants td.v { white-space: normal; font-size: 1.05em; }
 }
 
+/* A table of measured values (Kepler's third law): numbers right-aligned so the digits line up. */
+table.planets { border-collapse: collapse; width: 100%; max-width: 34rem; margin: 0 auto; font-size: 0.95em; }
+table.planets caption { font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 0.5rem 0.6rem; }
+table.planets th, table.planets td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--rule); }
+table.planets thead th { font: 600 13px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); vertical-align: bottom; text-align: right; }
+table.planets thead th:first-child, table.planets tbody th { text-align: left; }
+table.planets tbody th { font-weight: 560; }
+table.planets td { text-align: right; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+table.planets td:nth-child(4), table.planets td:nth-child(5) { font-weight: 640; }
+table.planets td:nth-child(4) { border-left: 1px solid var(--rule); }
+
 @media (max-width: 420px) {
   .header-links .hide-small { display: none; }
 }
@@ -566,6 +578,8 @@ table.constants .note { display: block; color: var(--muted); font-size: 0.92em; 
 .fig .dist { stroke: var(--dist); }   .fig .dist-f { fill: var(--dist); }
 .fig .acc { stroke: var(--acc); }     .fig .acc-f { fill: var(--acc); }
 .fig .w2 { stroke-width: 2.4; }
+.fig .sun circle { fill: var(--ink); }
+.fig .sun path { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
 
 /* Narrow screens: give the worked problems room to breathe, and their formulas a touch smaller. */
 @media (max-width: 480px) {

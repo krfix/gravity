@@ -166,6 +166,22 @@
     ctx.restore();
   }
 
+  /** The Sun in a drawing: a disc with eight short rays (a shape, not a colour: colours mean quantities). */
+  function sun(ctx, x, y, r, color) {
+    ctx.save();
+    ctx.fillStyle = color; ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(1.5, r * 0.22); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    for (let k = 0; k < 8; k++) {
+      const t = k * Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(t) * r * 1.6, y + Math.sin(t) * r * 1.6);
+      ctx.lineTo(x + Math.cos(t) * r * 2.15, y + Math.sin(t) * r * 2.15);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   /** Runs fn(isVisible) when an element comes into or leaves view (simulations pause off screen). */
   function whenVisible(el, fn) {
     if (!("IntersectionObserver" in window)) { fn(true); return; }
@@ -224,7 +240,7 @@
 
   window.Grav = Object.freeze({
     theme, onThemeChange, colors, renderMath, grouped, sig, duration,
-    fitCanvas, arrow, whenVisible, sliderFill,
+    fitCanvas, arrow, sun, whenVisible, sliderFill,
     reduceMotion: () => reduceMotion.matches,
     C: window.GRAV_CONSTANTS,
     P: window.GravPhysics,

@@ -9,10 +9,11 @@
  * Raise VERSION when files are added, removed or renamed. tests/check_site.mjs fails if
  * PRECACHE doesn't list every file of the site.
  */
-const VERSION = "gravity-1";
+const VERSION = "gravity-2";
 const PRECACHE = [
   "./",
   "index.html",
+  "kepler.html",
   "orbits.html",
   "constants.html",
   "manifest.webmanifest",
@@ -22,6 +23,8 @@ const PRECACHE = [
   "js/site.js",
   "js/cannon.js",
   "js/orbit-calc.js",
+  "js/ellipse-lab.js",
+  "js/areas-lab.js",
   "js/constants-page.js",
   "fonts/source-serif-4-opsz.woff2",
   "fonts/source-serif-4-italic.woff2",
