@@ -3,6 +3,34 @@
 Concise record of each work session: what was built, how it was tested, what was found and
 fixed. Newest first.
 
+## GRAV #2 · 04/12/26 · Section 1, logo
+- Owner: write section 1 now (to review with section 5), and fix the logo: "one planet is off
+  the path".
+- Logo: the Sun sat at the focus of a very stretched ellipse (e = 0.76), almost touching the
+  path, so it read as a second planet slipping off it. Redrawn with e = 0.6 (Sun clearly inside,
+  at the focus), the Sun gold in the app icon, the planet with a small gap so it sits on the
+  line; same mark in every page header; PNG icons redrawn from `icon.svg` with
+  `tools/make_icons.mjs`.
+- Section 1, `site/kepler.html`, "Three rules for the planets" (Feynman §7-1, 7-2): Tycho
+  measures, Kepler and Mars's eight minutes of arc; first law with a labelled ellipse and a
+  live "two pins and a string" picture (`js/ellipse-lab.js`; chips Circle, Earth, Mars,
+  Mercury, Halley); second law with a live equal-areas picture (`js/areas-lab.js`: a planet
+  moved by gravity alone, velocity Verlet, twelve monthly wedges come out equal by
+  themselves) and a worked problem (Earth 3.4 % faster in January); third law with the six
+  planets' table (a³ beside T²) and a worked problem (Mars's year, 687 days); try it yourself:
+  Jupiter (11.9 years), Halley's comet (about 35 AU out), Mercury (1.52 times faster).
+- Constants added with sources: AU, the Sun's GM, Earth's sidereal year, the six planets
+  (JPL approximate elements; NASA periods), Halley's nearest distance, Neptune's distance; the
+  Constants page lists the planets too. NASA, JPL and IAU pages couldn't be fetched from this
+  session (network), so the values are the standard published ones, to be re-checked (TODO).
+- Checks: `npm test` 91 numbers on 4 pages (caught two unmarked numbers on the way); physics
+  22 checks (new: equal areas to 0.01 % and back at the start after a year, for e from 0 to
+  0.9; at first e = 0.9 came back 0.0066 AU late, so the steps were made 4× finer).
+  `npm run screens`: both new pictures driven and compared with the geometry and the law
+  (r₁ + r₂ = 2a, every note's numbers, 8.33 % a month); phone, small phone, desktop, light and
+  dark; offline. Fixed from the screenshots: labels touching the ellipse, a readout too wide for
+  a phone, r₁ shown as "R₁", and "measured" speeds that were really calculated.
+
 ## GRAV #1 · 04/12/26 · Setup, Chapter 7
 - Owner: make something (web page or iOS app) from Feynman's Lectures, Vol. I, Chapter 7, The
   Theory of Gravitation; set this repo up like Logbook and Ara.

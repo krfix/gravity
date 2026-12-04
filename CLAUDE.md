@@ -64,7 +64,8 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 | The website: plain HTML/CSS/JS, no build step, works from a file and offline | `site/` (`index.html`, one page per section, `constants.html`) |
 | Every constant, with its source (the single source of truth) | `site/js/constants.js` |
 | Physics for simulations (velocity Verlet, escape, period) | `site/js/physics.js` |
-| Shared page code (theme, KaTeX macros, canvas helpers, number formats) | `site/js/site.js`; labs in `site/js/cannon.js`, `orbit-calc.js` |
+| Shared page code (theme, KaTeX macros, canvas helpers, number formats) | `site/js/site.js`; labs in `site/js/cannon.js`, `orbit-calc.js` (§5), `ellipse-lab.js`, `areas-lab.js` (§1) |
+| App icons: edit `site/icons/icon.svg`, then draw the PNGs | `NODE_PATH="$(npm root -g)" node tools/make_icons.mjs` (existing tool) |
 | Look: fonts, colours, layout, light/dark | `site/css/site.css` |
 | Offline list (bump `VERSION` when files change) | `site/sw.js` |
 | Answer registry: every number shown, recalculated from constants | `tests/answers.mjs` |
@@ -88,8 +89,8 @@ The owner's other projects use "HOVR #<n>" (Logbook) and "KART #<n>" (Ara): don'
 
 ## Open
 - Platform chosen (GRAV #1): a website first, plain HTML/CSS/JS in `site/`. Nine sections in
-  the chapter's order; section 5 (Orbits) built first to settle look and tone. Waiting for the
-  owner's OK on it before the other eight (TODO.md).
+  the chapter's order; section 5 (Orbits) built first, then section 1 (Kepler, GRAV #2). The
+  owner reviews both together before the other seven (TODO.md).
 - Published on GitHub Pages at the owner's request (GRAV #1): https://krfix.github.io/gravity/,
   Republish only when the owner asks; run `npm run screens` first. `main` created by the first
   merge (GRAV #1); GitHub's default branch is still `claude/sharp-rubin-5123ue`, and Pages may
