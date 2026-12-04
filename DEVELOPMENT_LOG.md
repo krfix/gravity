@@ -36,4 +36,6 @@ fixed. Newest first.
 - Private preview on claude.ai for the owner. Then the owner asked to publish on GitHub: wording
   checked against the PDF (no shared run of 6+ words but the one credited quote; one ordinary
   phrase reworded anyway); `.github/workflows/web.yml` publishes `site/` to GitHub Pages after
-  `npm test`, started by hand.
+  `npm test`, started by hand. Owner set Pages › Source to GitHub Actions; first run passed
+  checks and published https://krfix.github.io/gravity/ (GitHub reports the deployment as
+  successful; the site itself can't be opened from the cloud session, whose network blocks it).

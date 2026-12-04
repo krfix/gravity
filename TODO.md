@@ -5,7 +5,6 @@ Genuinely unfinished work, most important first. Done items move to DEVELOPMENT_
 ## Needs the owner
 - [ ] Look at section 5 (Orbits) on the iPhone and the desktop: OK the look and the tone, or
       say what to change. The other sections wait for this.
-- [ ] Once: Settings › Pages › Source: GitHub Actions (the API for it is blocked from here).
 
 ## Next (after the OK)
 - [ ] Sections 1–4 and 6–9, same pattern: 1 Kepler, 2 the falling Moon, 3 F = Gm₁m₂/r²,
